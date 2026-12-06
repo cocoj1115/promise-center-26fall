@@ -129,7 +129,7 @@ const numbered = tool.steps.map((st) => {
                       <iframe src={m.url} title={m.title} loading="lazy" allowfullscreen></iframe>
                     )}
                     <figcaption>{m.title}
-                      {m.type === 'image' ? <span>Image: {m.source}</span> : <a href={m.type === 'youtube' ? `https://www.youtube.com/watch?v=${m.id}` : m.url} target="_blank" rel="noopener">
+                      {m.type === 'image' ? <span>{m.credit ?? `Image: ${m.source}`}</span> : <a href={m.type === 'youtube' ? `https://www.youtube.com/watch?v=${m.id}` : m.url} target="_blank" rel="noopener">
                         {m.type === 'youtube' ? 'Open on YouTube ↗' : `Open on ${m.source} ↗`}</a>}
                     </figcaption>
                   </figure>

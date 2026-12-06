@@ -224,7 +224,9 @@ export const TOOLS = [
     steps: [
       ['Take two photos', 'The front (questions and touch points) and the back (the circuit map).'],
       ['Say it to the AI', '“Call our board ___.” “Arrange the cards like this.” “Light up only when ___.”'],
-      ['Check the board', 'Try a match and a mismatch. When should the light turn on? Compare the screen with your drawing.'],
+      ['Check the board', 'Try a match and a mismatch. When should the light turn on? Compare the screen with your drawing.', [
+        { type: 'image', img: 'stations/kids-ai-board.jpg', title: 'Kids’ area and perimeter board, built with an AI coding tool', credit: 'From Session 6' },
+      ]],
       ['Have a backup', 'If the AI takes more than about three minutes, switch to the backup board and keep going.'],
     ],
     note: { label: 'From our session · Session 6', text: 'The AI flagged a mismatch in one board’s math. Talking it through, we found the boy who wrote it had never learned the distributive property, so we worked through examples together and the team fixed the board.' },
