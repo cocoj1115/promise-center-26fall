@@ -91,15 +91,6 @@ const titleHeight = tool.name.length > 16 ? 80 : 110;
   )}
 
   <section class="wrap" style="padding: 64px 24px 24px">
-    {tool.note && (
-      <div class="spread">
-        <aside class="panel panel-pink" style="flex: 1 1 100%">
-          <span style="font-size: 16px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase">{tool.note.label}</span>
-          <p style="margin: 0; font-size: 17px">{tool.note.text}</p>
-          {tool.note.next && <p style="margin: 0; font-size: 17px; color: var(--green)"><span style="font-weight: 700">Next time:</span> {tool.note.next}</p>}
-        </aside>
-      </div>
-    )}
     <Comments id={`tool-${tool.slug}`} title={tool.name} />
     <nav class="prev-next" aria-label="More tools">
       {prev ? <a href={`${base}tools/${prev.slug}/`}>Previous: {prev.name}</a> : <span></span>}
