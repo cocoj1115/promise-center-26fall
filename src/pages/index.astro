@@ -104,9 +104,8 @@ const burst = pts.join(' ');
               <div class="body">
                 <h3><a href={`${base}tools/${t.slug}/`}>{t.name}</a></h3>
                 <p>{t.what}</p>
-                <p class="meta">{t.time} · {sessionLabel(t.session)}</p>
+                <p class="meta">{t.time}</p>
               </div>
-              <a href={`${base}tools/${t.slug}/`} style="font-size: 16px; font-weight: 400" aria-label={`Open ${t.name}`}>Open tool</a>
             </article>
           ))}
         </div>
