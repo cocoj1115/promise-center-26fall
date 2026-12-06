@@ -119,6 +119,10 @@ const numbered = tool.steps.map((st) => {
                     {m.type === 'youtube' ? (
                       <iframe src={`https://www.youtube-nocookie.com/embed/${m.id}`} title={m.title} loading="lazy"
                         allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    ) : m.type === 'link' ? (
+                      <a class="media-shot" href={m.url} target="_blank" rel="noopener" aria-label={`Open ${m.title} on ${m.source}`}>
+                        <img src={`${base}${m.img}`} alt={`Screenshot of ${m.title}`} loading="lazy" decoding="async" />
+                      </a>
                     ) : (
                       <iframe src={m.url} title={m.title} loading="lazy" allowfullscreen></iframe>
                     )}

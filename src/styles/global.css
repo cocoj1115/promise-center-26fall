@@ -184,6 +184,8 @@ a.slide-preview:hover, a.slide-preview:focus-visible { transform: translateY(-2p
 .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
 .media { margin: 0; padding: 10px; background: var(--white); }
 .media iframe { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; background: var(--grey); }
+.media-shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--grey); }
+.media-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .media figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 2px 2px; font-size: 14px; color: var(--caption); }
 .media figcaption a { color: var(--green); }
 @media (max-width: 760px) { .media-grid { grid-template-columns: 1fr; } }

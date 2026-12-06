@@ -129,9 +129,15 @@ export const TOOLS = [
     materials: ['2 laptops and 2 iPads for about 5 kids', 'Printed QR clue cards', 'quickdraw.withgoogle.com', 'Code.org AI for Oceans', 'blockly.games/maze'],
     steps: [
       ['QR treasure hunt', 'Kids scan clues to find a secret word. Ask: what information did the QR code open?'],
-      ['Quick, Draw!', 'Kids take turns drawing and watch the AI guess. Ask: what did it recognize?'],
-      ['AI for Oceans', 'Kids label pictures “fish” or “not fish”, then watch the AI sort new ones. Point out that training does not make it always right.'],
-      ['Blockly Maze', 'One driver at the keyboard, one navigator giving directions. Swap every three minutes.'],
+      ['Quick, Draw!', 'Kids take turns drawing and watch the AI guess. Ask: what did it recognize?', [
+        { type: 'link', url: 'https://quickdraw.withgoogle.com/', img: 'stations/quick-draw.jpg', title: 'Quick, Draw!', source: 'Google' },
+      ]],
+      ['AI for Oceans', 'Kids label pictures “fish” or “not fish”, then watch the AI sort new ones. Point out that training does not make it always right.', [
+        { type: 'link', url: 'https://code.org/oceans', img: 'stations/ai-for-oceans.jpg', title: 'AI for Oceans', source: 'Code.org' },
+      ]],
+      ['Blockly Maze', 'One driver at the keyboard, one navigator giving directions. Swap every three minutes.', [
+        { type: 'iframe', url: 'https://blockly.games/maze?lang=en', title: 'Blockly Maze', source: 'Blockly Games' },
+      ]],
       ['Connect back', 'After each station: how could this help with our problem, and what would it still need?'],
     ],
     note: { label: 'What went awry · Session 3', text: 'Quick, Draw! kept misreading one boy’s drawings; he got upset and stopped. Others called the AI “stupid”.', next: 'Turn it into a question: what did the AI misunderstand? Did we explain it clearly, or did it read it wrong?' },
