@@ -70,10 +70,29 @@ const titleHeight = tool.name.length > 16 ? 80 : 110;
   <section class="wrap" aria-labelledby="run-h" style="padding-bottom: 64px">
     <h2 id="run-h" style="margin: 0 0 12px; font-size: 30px; font-weight: 400">How to run it</h2>
     <ol class="steps">
-      {tool.steps.map(([title, body], i) => (
+      {tool.steps.map(([title, body, media], i) => (
         <li class="felt-line">
           <span class="n">{i + 1}</span>
-          <div><h3>{title}</h3><p>{body}</p></div>
+          <div style="flex: 1; min-width: 0"><h3>{title}</h3><p>{body}</p>
+            {media && (
+              <div class="media-grid">
+                {media.map((m) => (
+                  <figure class="media felt">
+                    {m.type === 'youtube' ? (
+                      <iframe src={`https://www.youtube-nocookie.com/embed/${m.id}`} title={m.title} loading="lazy"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+                    ) : (
+                      <iframe src={m.url} title={m.title} loading="lazy"></iframe>
+                    )}
+                    <figcaption>{m.title}
+                      <a href={m.type === 'youtube' ? `https://www.youtube.com/watch?v=${m.id}` : m.url} target="_blank" rel="noopener">
+                        {m.type === 'youtube' ? 'Open on YouTube ↗' : `Open on ${m.source} ↗`}</a>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </div>
         </li>
       ))}
     </ol>

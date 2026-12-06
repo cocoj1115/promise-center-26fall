@@ -46,11 +46,14 @@ export const TOOLS = [
   },
   {
     slug: 'light-up-name-tag', slide: { week: 1, page: 25, id: 'h3198b31fa6dc772b_28_4' }, zone: 1, name: 'Light-up name tag', session: 1, time: '25 min', group: 'Each kid',
-    what: 'Each kid lights an LED with a coin battery on their own name tag: making tech in minutes.',
+    what: 'Each kid lights an LED with a coin battery on their own name tag.',
     intro: 'Opens up what “technology” means. Kids make something they can hold and wear in one sitting, and learn the three parts of a circuit.',
     materials: ['Card stock and markers', 'One LED per kid', 'One coin cell battery per kid', 'Conductive tape or foil', 'Clear tape'],
     steps: [
-      ['Watch how electricity works', 'Show a short video on batteries, conductors and LEDs (we used the virtual circuit on makerspaces.com).'],
+      ['Watch how electricity works', 'Show this short video on batteries, conductors and LEDs, then let kids try the virtual circuit below.', [
+        { type: 'youtube', id: '1Cq4v1ZXeRs', title: 'How electricity works (video)' },
+        { type: 'iframe', url: 'https://www.makerspaces.com/vsc/', title: 'Virtual circuit simulator', source: 'makerspaces.com' },
+      ]],
       ['Name the parts', 'Battery, conductor, LED: ask kids what each one does.'],
       ['Build the tag', 'Kids decorate their name, then connect the LED legs to both sides of the battery and tape it in place.'],
       ['Check what they learned', 'Next session, ask: What must touch? What happens if there is a gap?'],
