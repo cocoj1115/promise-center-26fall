@@ -175,3 +175,7 @@ img { max-width: 100%; display: block; }
 .media figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 2px 2px; font-size: 14px; color: var(--caption); }
 .media figcaption a { color: var(--green); }
 @media (max-width: 760px) { .media-grid { grid-template-columns: 1fr; } }
+.sim-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; aspect-ratio: 16 / 10; background: var(--cream); text-decoration: none; }
+.sim-preview svg { width: 62%; height: auto; }
+.sim-preview:hover .btn, .sim-preview:focus-visible .btn { transform: translateY(-2px); }
+.sim-preview .btn { transition: transform .15s; }

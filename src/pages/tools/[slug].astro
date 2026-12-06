@@ -82,7 +82,19 @@ const titleHeight = tool.name.length > 16 ? 80 : 110;
                       <iframe src={`https://www.youtube-nocookie.com/embed/${m.id}`} title={m.title} loading="lazy"
                         allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
                     ) : (
-                      <iframe src={m.url} title={m.title} loading="lazy"></iframe>
+                      <a class="sim-preview" href={m.url} target="_blank" rel="noopener" aria-label={`${m.title}: opens ${m.source} in a new tab`}>
+                        <svg viewBox="0 0 320 200" aria-hidden="true">
+                          <path d="M70 120 V60 H230 V95" fill="none" stroke="var(--black)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M70 150 V170 H230 V135" fill="none" stroke="var(--black)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                          <rect x="45" y="120" width="50" height="30" rx="4" fill="var(--yellow)" stroke="var(--black)" stroke-width="4"/>
+                          <text x="57" y="141" font-size="18" font-weight="700" fill="var(--black)">+</text>
+                          <text x="76" y="141" font-size="18" font-weight="700" fill="var(--black)">–</text>
+                          <circle cx="230" cy="115" r="30" fill="var(--pink)" opacity=".8"/>
+                          <path d="M214 120 a16 16 0 1 1 32 0 v14 h-32 z" fill="var(--red)" stroke="var(--black)" stroke-width="4" stroke-linejoin="round"/>
+                          <path d="M230 82 v-10 M206 92 l-7 -7 M254 92 l7 -7" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                        <span class="btn btn-solid">Try the circuit simulator ↗</span>
+                      </a>
                     )}
                     <figcaption>{m.title}
                       <a href={m.type === 'youtube' ? `https://www.youtube.com/watch?v=${m.id}` : m.url} target="_blank" rel="noopener">
