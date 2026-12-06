@@ -2,7 +2,7 @@
 import '../styles/global.css';
 const { title, description = 'Ready-to-use tools for running a human-centered tech design project with kids.', current = 'toolkit' } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const pageTitle = title ? `${title} | Promise Center Toolkit` : 'Promise Center Toolkit';
+const pageTitle = title ? `${title} | Light It Up` : 'Light It Up';
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +25,7 @@ const pageTitle = title ? `${title} | Promise Center Toolkit` : 'Promise Center 
       </defs>
     </svg>
     <header class="wrap site-header">
-      <a class="brand" href={base}>Promise Center Toolkit</a>
+      <a class="brand" href={base}>Light It Up</a>
       <nav aria-label="Main">
         <a href={base} aria-current={current === 'toolkit' ? 'page' : undefined}>Toolkit</a>
         <a href={`${base}who/`} aria-current={current === 'who' ? 'page' : undefined}>Who we are</a>
@@ -35,7 +35,7 @@ const pageTitle = title ? `${title} | Promise Center Toolkit` : 'Promise Center 
       <slot />
     </main>
     <footer class="site-footer">
-      <p>Promise Center Toolkit | Fall 2026</p>
+      <p>Light It Up | Promise Center of Homewood | Fall 2026</p>
       <p>Illustrations: <a href="https://blush.design/artists/jP1IppuYCnxSXmQ2r7g9/manuela-langella">Fuzzy Friends by Manuela Langella</a> on Blush, recoloured for this site.</p>
     </footer>
   </body>
