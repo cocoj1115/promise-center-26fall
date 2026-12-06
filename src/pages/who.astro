@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Lettering from '../components/Lettering.astro';
+import { ZONES } from '../data/toolkit.js';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Who we are" current="who" description="The CMU team, course and community partner behind the Promise Center Toolkit.">
+  <section class="hero">
+    <Lettering text="Who we are" height={90} />
+    <p class="sub">Carnegie Mellon University | Promise Center of Homewood | Fall 2026</p>
+    <p class="lede">Two CMU graduate students ran this project with kids at the Promise Center of Homewood. This page introduces the team, the course and the community partner, and the design framework behind every tool.</p>
+  </section>
+
+  <section class="wrap who-section" aria-labelledby="team-h">
+    <h2 id="team-h" class="who-h">The teaching team</h2>
+    <div class="who-grid">
+      <article class="panel panel-grey who-card">
+        <p class="side-label">Co-instructor</p>
+        <h3>Coco Jiang</h3>
+        <p>Master’s student in Educational Technology and Applied Learning Science (METALS) at the Human-Computer Interaction Institute (HCII), Carnegie Mellon University.</p>
+      </article>
+      <article class="panel panel-grey who-card">
+        <p class="side-label">Co-instructor</p>
+        <h3>Kang Tan</h3>
+        <p>Master’s student in Educational Technology and Applied Learning Science (METALS) at the Human-Computer Interaction Institute (HCII), Carnegie Mellon University.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap who-section" aria-labelledby="course-h">
+    <h2 id="course-h" class="who-h">The course</h2>
+    <div class="spread">
+      <div class="panel panel-cream" style="flex: 3 1 520px">
+        <p class="side-label">67-706 Technology Engagement in the Pittsburgh Community</p>
+        <p class="who-lead">In this CMU course, graduate students design and lead weekly technology activities for children in Pittsburgh after-school programs. Students spend four weeks preparing, then visit their community partner every week. After each visit, they collect feedback and revise the next session.</p>
+      </div>
+      <div class="panel panel-grey" style="flex: 2 1 340px">
+        <p class="side-label">Faculty</p>
+        <h3 class="who-name">Julia Poepping</h3>
+        <p>Director of Partnership Development, Information Systems Program, Carnegie Mellon University.</p>
+        <p><a href="https://www.cmu.edu/information-systems/faculty-staff/julia-poepping.html" target="_blank" rel="noopener">Faculty page ↗</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap who-section" aria-labelledby="partner-h">
+    <h2 id="partner-h" class="who-h">Our community partner</h2>
+    <div class="panel panel-grey">
+      <p class="side-label">The Promise Center of Homewood</p>
+      <p class="who-lead">The Promise Center is a youth education nonprofit in Homewood, a neighborhood in Pittsburgh. Nate Goodson founded it in 2022. The center runs after-school and summer programs for neighborhood kids and connects families with resources such as tutoring and nutrition support.</p>
+      <p>We met with kids every Friday from 5 to 6 p.m. in the fall of 2026. The kids interviewed people at the center, chose a real need, and built light-up math quiz boards to help other kids practice math.</p>
+    </div>
+  </section>
+
+  <section class="wrap who-section" aria-labelledby="frame-h" style="padding-bottom: 72px">
+    <h2 id="frame-h" class="who-h">Our framework: human-centered technology design</h2>
+    <p class="who-intro">Human-centered technology design starts with people. Kids first find out what someone needs, and they choose a technology only after that. The toolkit follows seven steps, and every tool belongs to one of them.</p>
+    <ol class="who-steps">
+      {ZONES.map((z) => (
+        <li>
+          <a href={`${base}#${z.slug}`}>
+            <span class="who-num">0{z.num}</span>
+            <span class="who-step-name">{z.name}</span>
+            <span class="who-step-blurb">{z.blurb}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .who-section { padding-top: 24px; padding-bottom: 40px; }
+  .who-h { margin: 0 0 20px; font-size: 30px; font-weight: 400; }
+  .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .who-card h3, .who-name { margin: 0; font-size: 26px; font-weight: 400; }
+  .who-card p, .panel p { margin: 0; font-size: 17px; line-height: 1.5; }
+  .panel .side-label { margin-bottom: 4px; font-size: 14px; }
+  .panel .who-lead { font-size: 20px; line-height: 1.5; }
+  .who-intro { max-width: 760px; margin: 0 0 24px; font-size: 19px; line-height: 1.5; }
+  .who-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  @media (max-width: 1100px) { .who-steps { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+  .who-steps a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 16px; background: var(--cream); color: var(--black); text-decoration: none; }
+  .who-steps a:hover { background: var(--lime); color: var(--black); }
+  .who-num { font-size: 14px; letter-spacing: .08em; color: var(--green); }
+  .who-step-name { font-size: 20px; font-weight: 400; }
+  .who-step-blurb { font-size: 16px; line-height: 1.4; }
+  @media (max-width: 760px) { .who-grid { grid-template-columns: 1fr; } }
+</style>
