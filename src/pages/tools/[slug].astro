@@ -16,6 +16,12 @@ const deckId = tool.slide ? SLIDES[tool.slide.week] : null;
 const slidesUrl = deckId ? `https://docs.google.com/presentation/d/${deckId}/edit#slide=id.${tool.slide.id}` : null;
 const showSlides = SHOW_SLIDE_LINKS && slidesUrl;
 const titleHeight = tool.name.length > 16 ? 80 : 110;
+let __n = 0;
+const numbered = tool.steps.map((st) => {
+  if (!Array.isArray(st)) { __n = 0; return st; }
+  __n += 1;
+  return { n: __n, title: st[0], body: st[1], media: st[2] };
+});
 ---
 <Base title={tool.name} description={tool.what}>
   <nav class="wrap crumbs" aria-label="Breadcrumb">
@@ -83,13 +89,15 @@ const titleHeight = tool.name.length > 16 ? 80 : 110;
   <section class="wrap" aria-labelledby="run-h" style="padding-bottom: 64px">
     <h2 id="run-h" style="margin: 0 0 12px; font-size: 30px; font-weight: 400">How to run it</h2>
     <ol class="steps">
-      {tool.steps.map(([title, body, media], i) => (
+      {numbered.map((st) => st.part ? (
+        <li class="step-part">{st.part}</li>
+      ) : (
         <li class="felt-line">
-          <span class="n">{i + 1}</span>
-          <div style="flex: 1; min-width: 0"><h3>{title}</h3><p>{body}</p>
-            {media && (
+          <span class="n">{st.n}</span>
+          <div style="flex: 1; min-width: 0"><h3>{st.title}</h3><p>{st.body}</p>
+            {st.media && (
               <div class="media-grid">
-                {media.map((m) => (
+                {st.media.map((m) => (
                   <figure class="media felt">
                     {m.type === 'youtube' ? (
                       <iframe src={`https://www.youtube-nocookie.com/embed/${m.id}`} title={m.title} loading="lazy"

@@ -61,41 +61,35 @@ export const TOOLS = [
     note: { label: 'What went awry · Session 1', text: 'We had not sorted the materials ahead of time, so setup ate into making time.', next: 'Pre-pack one small kit per kid before class.' },
   },
   {
-    slug: 'ask-listen-look-find', slide: { week: 2, page: 16, id: 'w2_s14_ask_listen' }, zone: 1, name: 'Ask, listen, look, find', session: 2, time: '15 min', group: 'Pairs',
+    slug: 'ask-listen-look-find', slide: { week: 2, page: 16, id: 'w2_s14_ask_listen' }, zone: 1, name: 'Ask, listen, look, find', session: 2, time: '40 min', group: 'Pairs, then teams of 3–4',
     what: 'A four-step routine, four follow-up questions and an “I heard you say…” frame.',
-    intro: 'A short routine for understanding a person before jumping to a fix: ask, listen, look, find.',
+    intro: 'A routine for understanding a person before jumping to a fix: ask, listen, look, find. Kids practice it in class, then take it into the building, listen to a staff member and write what they find on one evidence card.',
+    evidenceCard: true,
     why: [
       ['Big ideas hide real needs.', 'Kids’ first ideas might be big. “A robot to help people” could mean **a hundred things**. We can help turn their ideas into actionable solutions by asking things like **when it happens, what the person does now, and why it matters to them**.'],
       ['It slows down the rush to build.', 'Kids this age want to jump straight to the robot. “No solutions yet” gives them permission to **stay curious about the person first**, which is the heart of human-centered design.'],
       ['Listening becomes something you can see.', '“I heard you say… Did we understand correctly?” asks kids to **repeat the details back and check**, instead of just waiting for their turn to talk.'],
     ],
-    materials: ['The four questions on a slide or card', 'Paper for notes'],
+    materials: ['The four questions on a slide or card', 'One printed evidence card per team', 'Pencils', 'One iPad per team, for photos', 'A visible 10-minute timer'],
     steps: [
+      { part: 'Part 1 · Practice in class (15 min)' },
       ['Introduce the routine', 'ASK a question, LISTEN to remember, LOOK to notice, FIND a possible need. Say it out loud: no solutions yet.'],
       ['Model it', 'Use a real idea, such as “I want a robot to call my internet company for me.” Teachers ask; kids watch first.'],
       ['Kids pick one question', 'When would you use this? What would it help you do? What do you do now without it? What makes this important to you?'],
       ['Close the loop', 'The asker says: “I heard you say ____. Did we understand correctly?” The other person says yes or helps fix it.'],
-    ],
-    note: { label: 'What went awry · Session 2', text: 'Kids needed an adult prompt for almost every step and rarely asked follow-up questions on their own.', next: 'Rehearse one question and one follow-up per pair before they try it for real.' },
-  },
-  {
-    slug: 'evidence-card', slide: { week: 2, page: 23, id: 'w2_s18_detectives' }, zone: 1, name: 'Evidence card', session: 2, time: '25 min', group: 'Teams of 3–4',
-    what: 'Teams investigate, then fill four boxes: we heard, we saw, we think, we still need to ask.',
-    intro: 'Kids take Ask, Listen, Look, Find out of the classroom. Each team listens to a staff member, goes to see the moment they describe, and writes it down on one card. Each box on the card matches one step of the routine, so the card shows what the team heard before anyone starts designing.',
-    evidenceCard: true,
-    materials: ['One printed card per team', 'Pencils', 'One iPad per team, for photos', 'A visible 10-minute timer'],
-    steps: [
-      ['Connect it to the routine', 'Remind kids of Ask, Listen, Look, Find. Show the card and point out that each box is one step: what we HEARD comes from asking and listening, what we SAW from looking, what we THINK is the need we find.'],
+      { part: 'Part 2 · Detective mission (25 min)' },
+      ['Show the evidence card', 'Each box is one step of the routine: WE HEARD comes from asking and listening, WE SAW from looking, WE THINK is the need we find.'],
       ['Give out roles before teams leave', 'Photographer (up to 3 photos), Observer, Question Asker, Reporter and timekeeper. With three kids, combine the Asker and Reporter. Don’t negotiate roles on the spot.'],
-      ['Ask and listen', 'The Question Asker asks one staff member: “What is one small thing here you have to remind, check, find, move or fix again and again?” Then: “What do you do now?” The whole team listens for one real moment and writes it in WE HEARD, using the person’s own words.'],
-      ['Look', 'Go to where that moment happens and watch it. The Observer says what they notice and the Photographer takes a photo of objects or spaces, never faces. This goes in WE SAW. Allow about 10 minutes for asking, listening and looking.'],
-      ['Find a possible need', 'Back together, fill WE THINK: “Someone may need a way to ____.” Keep the word may: it is still a guess until we check with the person.'],
-      ['Write what you still need to ask', 'Listening is not finished yet. Each team writes one question they would ask the person next time, so they can check if they understood.'],
+      ['Ask and listen', 'The Question Asker asks one staff member: “What is one small thing here you have to remind, check, find, move or fix again and again?” Then: “What do you do now?” The team writes WE HEARD in the person’s own words.'],
+      ['Look', 'Go to where that moment happens and watch it. Photos of objects or spaces only, never faces. This goes in WE SAW. Allow about 10 minutes for asking, listening and looking.'],
+      ['Find, and keep listening', 'Back together, fill WE THINK: “Someone may need a way to ____.” Keep the word may: it is a guess until we check. Then write one question to ask the person next time.'],
       ['Share in one minute per team', 'Show one photo, say what you heard, say what you saw, explain what might need to be better. Evidence first: no solution ideas yet.'],
     ],
     lookFor: ['Wait', 'Search', 'Remember', 'Repeat', 'Carry', 'Clean', 'Ask for help', 'Move around'],
-    note: { label: 'What went awry · Session 2', text: 'Kids walked into the investigation without knowing how to interview someone, so they needed an adult prompt for almost every step. We also ran out of time, and teams never compared what they found.', next: 'Model one full interview first, have each team rehearse one question before leaving, and keep five minutes for sharing.' },
+    note: { label: 'What went awry · Session 2', text: 'Kids needed an adult prompt for almost every step and rarely asked follow-up questions on their own.', next: 'Rehearse one question and one follow-up per pair before they try it for real.' },
   },
+
+
 
   // ---------- Zone 2: Explore ----------
   {
