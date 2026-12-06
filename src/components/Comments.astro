@@ -1,25 +1,31 @@
 ---
-// Open comments via Cusdis: no sign-in needed to comment. Comments show after you approve them.
-import { CUSDIS_APP_ID } from '../config.js';
-const { id, title } = Astro.props;
-const url = Astro.url.href;
+// Comments via Giscus (GitHub Discussions). Commenters sign in with a free GitHub account.
+import { GISCUS } from '../config.js';
+const ready = Boolean(GISCUS.repoId && GISCUS.categoryId);
+const { id } = Astro.props;
 ---
 <section class="comments" aria-labelledby="comments-h">
   <h2 id="comments-h">Leave a comment</h2>
-  <p>Tried this with your kids? Tell us how it went, or ask a question. No account needed.</p>
-  {CUSDIS_APP_ID ? (
-    <>
-      <div
-        id="cusdis_thread"
-        data-host="https://cusdis.com"
-        data-app-id={CUSDIS_APP_ID}
-        data-page-id={id}
-        data-page-url={url}
-        data-page-title={title}
-        data-theme="light"
-      ></div>
-      <script is:inline async defer src="https://cusdis.com/js/cusdis.es.js"></script>
-    </>
+  <p>Tried this with your kids? Tell us how it went, or ask a question.</p>
+  {ready ? (
+    <script
+      src="https://giscus.app/client.js"
+      data-repo={GISCUS.repo}
+      data-repo-id={GISCUS.repoId}
+      data-category={GISCUS.category}
+      data-category-id={GISCUS.categoryId}
+      data-mapping="specific"
+      data-term={id}
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="light"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
   ) : (
     <p class="caption">The comment box is being set up and will appear here soon.</p>
   )}
