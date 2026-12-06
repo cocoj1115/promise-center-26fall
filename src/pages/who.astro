@@ -35,20 +35,19 @@ const gallery = [
 ];
 ---
 <Base title="Who we are" current="who" description="The CMU team, faculty mentor and community partner behind the Promise Center Toolkit.">
-  <section class="hero" style="padding-bottom: 24px">
+  <section class="hero" style="padding-bottom: 56px">
     <Lettering text="Who we are" height={90} />
   </section>
 
   <section class="wrap team" aria-label="The team">
     <img class="deco-ill hide-sm" src={ill('bee.png')} alt="" width="400" height="308" />
     <figure class="pol felt" style="transform: rotate(-3deg)">
-      <img src={img('coco.jpg')} alt="Coco Jiang with a student at the Promise Center" loading="lazy" />
+      <img src={img('coco.jpg')} alt="Coco Jiang" loading="lazy" style="object-position: center 20%" />
       <figcaption>
         <span class="tag">Coco Jiang</span>
       </figcaption>
     </figure>
     <div class="team-note">
-      <p class="sticker">Classmates!</p>
       <p>We are two master’s students in <strong>METALS</strong> (Educational Technology and Applied Learning Science) at CMU’s Human-Computer Interaction Institute.</p>
     </div>
     <figure class="pol felt" style="transform: rotate(2.5deg)">
@@ -138,20 +137,19 @@ const gallery = [
 
 <style>
   /* Team: two tilted snapshots with name tags, a small note in between. */
-  .team { position: relative; display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: center; gap: 40px; padding-top: 16px; padding-bottom: 56px; }
+  .team { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; gap: 72px; max-width: 1120px; padding-top: 16px; padding-bottom: 104px; }
   .pol { margin: 0; padding: 12px 12px 16px; background: var(--white); border-radius: 6px; }
   .pol img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center 25%; border-radius: 3px; }
   .pol figcaption { display: flex; justify-content: center; padding-top: 14px; }
   .tag { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--lime); font-size: 20px; font-weight: 400; letter-spacing: .02em; }
   .team-note { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .team-note p { margin: 0; font-size: 18px; line-height: 1.5; max-width: 320px; }
+  .team-note p { margin: 0; font-size: 19px; line-height: 1.6; max-width: 300px; }
   .team-note strong { font-weight: 500; color: var(--green); }
-  .sticker { display: inline-block; padding: 10px 22px; background: var(--pink); color: var(--green); border-radius: 999px; font-size: 22px !important; font-weight: 500; transform: rotate(-4deg); }
   .deco-ill { position: absolute; top: -40px; right: 6%; width: 90px; height: auto; transform: rotate(8deg); }
 
   /* Mentor and partner as two felt cards. */
-  .duo { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; padding-bottom: 64px; }
-  .chip-card { margin: 0; padding: 28px 30px; border-radius: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .duo { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; max-width: 1120px; padding-bottom: 112px; }
+  .chip-card { margin: 0; padding: 36px 40px; border-radius: 22px; display: flex; flex-direction: column; gap: 8px; }
   .chip-card p { margin: 0; font-size: 17px; line-height: 1.5; }
   .chip-card .eyebrow { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
   .chip-card .big { font-size: 26px; line-height: 1.2; font-weight: 400; }
@@ -161,17 +159,17 @@ const gallery = [
   .partner { background: var(--pink); transform: rotate(0.6deg); }
 
   /* Photo strip on the site's grey band. */
-  .moments { background: var(--grey); padding: 48px 0 56px; }
-  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .moments { background: var(--grey); padding: 80px 0 88px; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; }
   .pol.small img { aspect-ratio: 4 / 5; }
   .pol.small figcaption { font-size: 14px; color: var(--caption); padding-top: 10px; }
 
   /* Framework. */
-  .framework { padding-top: 64px; padding-bottom: 72px; }
-  .frame-head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: 20px; }
+  .framework { padding-top: 112px; padding-bottom: 112px; }
+  .frame-head { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; margin-bottom: 40px; }
   .frame-sub { margin: 0; font-size: 22px; font-weight: 400; color: var(--green); }
   .frame-intro { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.5; }
-  .who-diagram { margin: 0 0 28px; }
+  .who-diagram { margin: 0 0 56px; }
   .who-diagram svg { display: block; width: 100%; height: auto; max-width: 900px; margin: 0 auto; }
   .who-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
   .who-steps a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 16px; background: var(--cream); color: var(--black); text-decoration: none; border-radius: 14px; }
