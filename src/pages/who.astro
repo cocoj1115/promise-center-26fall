@@ -4,9 +4,10 @@ import Lettering from '../components/Lettering.astro';
 import { ZONES } from '../data/toolkit.js';
 const base = import.meta.env.BASE_URL;
 const img = (f) => `${base}who/${f}`;
+const ill = (f) => `${base}illustrations/${f}`;
 
 // Framework diagram: seven steps on a loop around "People".
-const CX = 420, CY = 270, RX = 320, RY = 190;
+const CX = 420, CY = 260, RX = 320, RY = 185;
 const angles = [-150, -98, -46, 6, 58, 110, 162];
 const nodes = ZONES.map((z, i) => {
   const a = (angles[i] * Math.PI) / 180;
@@ -16,7 +17,6 @@ const nodes = ZONES.map((z, i) => {
   return { ...z, x, y, label, w };
 });
 const arcs = nodes.slice(0, -1).map((n, i) => {
-  const m = nodes[i + 1];
   const a1 = (angles[i] * Math.PI) / 180, a2 = (angles[i + 1] * Math.PI) / 180;
   const pad = 0.2;
   const p1 = [CX + RX * Math.cos(a1 + pad), CY + RY * Math.sin(a1 + pad)];
@@ -24,80 +24,74 @@ const arcs = nodes.slice(0, -1).map((n, i) => {
   return `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${RX} ${RY} 0 0 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
 });
 const t6 = nodes[5], t4 = nodes[3];
-const loop = `M${(t6.x - 10).toFixed(1)} ${(t6.y - 46).toFixed(1)} Q ${CX + 120} ${CY + 40} ${(t4.x - 70).toFixed(1)} ${(t4.y + 30).toFixed(1)}`;
+// Dashed loop from Test + Improve back to Prototype, passing below the People bubble.
+const loop = `M${(t6.x + 30).toFixed(1)} ${(t6.y - 34).toFixed(1)} Q 520 372 ${(t4.x - 62).toFixed(1)} ${(t4.y + 28).toFixed(1)}`;
 
 const gallery = [
-  ['session-selfie.jpg', 'A selfie during a Friday session at the Promise Center'],
-  ['ozobot.jpg', 'Kids drew paths for Ozobot robots at a community event'],
-  ['festival-portrait.jpg', 'A student at the Promise Center community event'],
-  ['festival-gorilla.jpg', 'Kids and a costumed gorilla at the community event'],
+  ['session-selfie.jpg', 'Friday session', -2.5],
+  ['ozobot.jpg', 'Ozobot paths kids drew', 1.8],
+  ['festival-portrait.jpg', 'Community event', -1.2],
+  ['festival-gorilla.jpg', 'Community event', 2.4],
 ];
 ---
-<Base title="Who we are" current="who" description="The CMU team, course and community partner behind the Promise Center Toolkit.">
-  <section class="hero">
+<Base title="Who we are" current="who" description="The CMU team, faculty mentor and community partner behind the Promise Center Toolkit.">
+  <section class="hero" style="padding-bottom: 24px">
     <Lettering text="Who we are" height={90} />
-    <p class="sub">Carnegie Mellon University | Promise Center of Homewood | Fall 2026</p>
-    <p class="lede">Two CMU graduate students ran this project with kids at the Promise Center of Homewood. This page introduces the team, the course and the community partner, and the design framework behind every tool.</p>
   </section>
 
-  <section class="wrap who-section" aria-labelledby="team-h">
-    <h2 id="team-h" class="who-h">The teaching team</h2>
-    <div class="who-grid">
-      <article class="panel panel-grey who-card">
-        <img class="who-photo felt" src={img('coco.jpg')} alt="Coco Jiang with a student at the Promise Center" loading="lazy" />
-        <p class="side-label">Co-instructor</p>
-        <h3>Coco Jiang</h3>
-        <p>Master’s student in Educational Technology and Applied Learning Science (METALS) at the Human-Computer Interaction Institute (HCII), Carnegie Mellon University.</p>
-      </article>
-      <article class="panel panel-grey who-card">
-        <img class="who-photo felt" src={img('kang.jpg')} alt="Kang Tan (right, in glasses) with Coco and a student" loading="lazy" style="object-position: center 0%" />
-        <p class="side-label">Co-instructor</p>
-        <h3>Kang Tan</h3>
-        <p>Master’s student in Educational Technology and Applied Learning Science (METALS) at the Human-Computer Interaction Institute (HCII), Carnegie Mellon University.</p>
-      </article>
+  <section class="wrap team" aria-label="The team">
+    <img class="deco-ill hide-sm" src={ill('bee.png')} alt="" width="400" height="308" />
+    <figure class="pol felt" style="transform: rotate(-3deg)">
+      <img src={img('coco.jpg')} alt="Coco Jiang with a student at the Promise Center" loading="lazy" />
+      <figcaption>
+        <span class="tag">Coco Jiang</span>
+      </figcaption>
+    </figure>
+    <div class="team-note">
+      <p class="sticker">Classmates!</p>
+      <p>We are two master’s students in <strong>METALS</strong> (Educational Technology and Applied Learning Science) at CMU’s Human-Computer Interaction Institute.</p>
     </div>
+    <figure class="pol felt" style="transform: rotate(2.5deg)">
+      <img src={img('kang.jpg')} alt="Kang Tan (right, in glasses) with Coco and a student" loading="lazy" style="object-position: center 0%" />
+      <figcaption>
+        <span class="tag">Kang Tan</span>
+      </figcaption>
+    </figure>
   </section>
 
-  <section class="wrap who-section" aria-labelledby="course-h">
-    <h2 id="course-h" class="who-h">The course</h2>
-    <div class="spread">
-      <div class="panel panel-cream" style="flex: 3 1 520px">
-        <p class="side-label">67-706 Technology Engagement in the Pittsburgh Community</p>
-        <p class="who-lead">In this CMU course, graduate students design and lead weekly technology activities for children in Pittsburgh after-school programs. Students spend four weeks preparing, then visit their community partner every week. After each visit, they collect feedback and revise the next session.</p>
+  <section class="wrap duo" aria-label="Mentor and partner">
+    <article class="chip-card felt mentor">
+      <p class="eyebrow">Faculty mentor</p>
+      <p class="big"><a href="https://www.cmu.edu/information-systems/faculty-staff/julia-poepping.html" target="_blank" rel="noopener">Julia Poepping ↗</a></p>
+      <p>Director of Partnership Development, Information Systems Program, Carnegie Mellon University</p>
+    </article>
+    <article class="chip-card felt partner">
+      <p class="eyebrow">Community partner</p>
+      <p class="big">The Promise Center of Homewood</p>
+      <p>A youth education nonprofit in Homewood, Pittsburgh, founded by Nate Goodson in 2022. The center runs after-school and summer programs for neighborhood kids and connects families with resources such as tutoring and nutrition support.</p>
+    </article>
+  </section>
+
+  <section class="moments" aria-labelledby="moments-h">
+    <div class="wrap">
+      <h2 id="moments-h" class="sr-only">Moments from the fall</h2>
+      <div class="strip">
+        {gallery.map(([f, cap, rot]) => (
+          <figure class="pol small felt" style={`transform: rotate(${rot}deg)`}>
+            <img src={img(f)} alt={cap} loading="lazy" />
+            <figcaption>{cap}</figcaption>
+          </figure>
+        ))}
       </div>
-      <div class="panel panel-grey" style="flex: 2 1 340px">
-        <p class="side-label">Faculty</p>
-        <h3 class="who-name">Julia Poepping</h3>
-        <p>Director of Partnership Development, Information Systems Program, Carnegie Mellon University.</p>
-        <p><a href="https://www.cmu.edu/information-systems/faculty-staff/julia-poepping.html" target="_blank" rel="noopener">Faculty page ↗</a></p>
-      </div>
     </div>
   </section>
 
-  <section class="wrap who-section" aria-labelledby="partner-h">
-    <h2 id="partner-h" class="who-h">Our community partner</h2>
-    <div class="panel panel-grey">
-      <p class="side-label">The Promise Center of Homewood</p>
-      <p class="who-lead">The Promise Center is a youth education nonprofit in Homewood, a neighborhood in Pittsburgh. Nate Goodson founded it in 2022. The center runs after-school and summer programs for neighborhood kids and connects families with resources such as tutoring and nutrition support.</p>
-      <p>We met with kids every Friday from 5 to 6 p.m. in the fall of 2026. The kids interviewed people at the center, chose a real need, and built light-up math quiz boards to help other kids practice math.</p>
+  <section class="wrap framework" aria-labelledby="frame-h">
+    <div class="frame-head">
+      <Lettering text="Our framework" height={64} />
+      <h2 id="frame-h" class="frame-sub">Human-centered technology design</h2>
+      <p class="frame-intro">Kids first find out what someone needs. They choose a technology only after that. Every tool in the toolkit belongs to one of these seven steps.</p>
     </div>
-  </section>
-
-  <section class="wrap who-section" aria-labelledby="moments-h">
-    <h2 id="moments-h" class="who-h">Moments from the fall</h2>
-    <div class="who-gallery">
-      {gallery.map(([f, cap], i) => (
-        <figure class="photo felt" style={`transform: rotate(${[-1.5, 1, -0.8, 1.6][i]}deg)`}>
-          <img src={img(f)} alt={cap} loading="lazy" />
-          <figcaption>{cap}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
-
-  <section class="wrap who-section" aria-labelledby="frame-h" style="padding-bottom: 72px">
-    <h2 id="frame-h" class="who-h">Our framework: human-centered technology design</h2>
-    <p class="who-intro">Human-centered technology design starts with people. Kids first find out what someone needs, and they choose a technology only after that. The toolkit follows seven steps, and every tool belongs to one of them.</p>
     <figure class="who-diagram">
       <svg viewBox="0 0 840 540" role="img" aria-labelledby="diag-t diag-d">
         <title id="diag-t">Human-centered technology design</title>
@@ -106,15 +100,16 @@ const gallery = [
           <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0 L10 5 L0 10 z" fill="#337657" />
           </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#e45454" />
+          </marker>
         </defs>
-        <ellipse filter="url(#felt)" cx={CX} cy={CY} rx="150" ry="96" fill="#f9d7e5" />
-        <text x={CX} y={CY - 14} text-anchor="middle" fill="#337657" style="font-family: var(--font); font-size: 34px; font-weight: 700; letter-spacing: .06em">PEOPLE</text>
-        <text x={CX} y={CY + 16} text-anchor="middle" fill="#000" style="font-family: var(--font); font-size: 15px">Every step starts with</text>
-        <text x={CX} y={CY + 36} text-anchor="middle" fill="#000" style="font-family: var(--font); font-size: 15px">the people we design for.</text>
+        <ellipse filter="url(#felt)" cx={CX} cy={CY - 6} rx="132" ry="80" fill="#f9d7e5" />
+        <text x={CX} y={CY - 16} text-anchor="middle" fill="#337657" style="font-family: var(--font); font-size: 34px; font-weight: 700; letter-spacing: .06em">PEOPLE</text>
+        <text x={CX} y={CY + 12} text-anchor="middle" fill="#000" style="font-family: var(--font); font-size: 15px">Every step starts with</text>
+        <text x={CX} y={CY + 32} text-anchor="middle" fill="#000" style="font-family: var(--font); font-size: 15px">the people we design for.</text>
         {arcs.map((d) => <path d={d} fill="none" stroke="#337657" stroke-width="3" marker-end="url(#arrow)" />)}
-        <path d={loop} fill="none" stroke="#e45454" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)" />
-        <text x={CX + 10} y={CY + 122} text-anchor="middle" fill="#e45454" style="font-family: var(--font); font-size: 14px">Change one thing,</text>
-        <text x={CX + 10} y={CY + 140} text-anchor="middle" fill="#e45454" style="font-family: var(--font); font-size: 14px">then test again</text>
+        <path d={loop} fill="none" stroke="#e45454" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow-red)" />
         {nodes.map((n) => (
           <a class="zl" href={`${base}#${n.slug}`}>
             <ellipse filter="url(#felt)" cx={n.x} cy={n.y} rx={n.w / 2} ry="34" fill="#d2f6a2" />
@@ -123,6 +118,8 @@ const gallery = [
             <text x={n.x - n.w / 2 + 44} y={n.y} dy="5" fill="#000" style="font-family: var(--font); font-size: 15px; letter-spacing: .05em">{n.label}</text>
           </a>
         ))}
+        <line x1="40" y1="520" x2="90" y2="520" stroke="#e45454" stroke-width="2.5" stroke-dasharray="7 6" />
+        <text x="102" y="525" fill="#e45454" style="font-family: var(--font); font-size: 15px">Change one thing, then test again</text>
       </svg>
     </figure>
     <ol class="who-steps">
@@ -140,28 +137,54 @@ const gallery = [
 </Base>
 
 <style>
-  .who-section { padding-top: 24px; padding-bottom: 40px; }
-  .who-h { margin: 0 0 20px; font-size: 30px; font-weight: 400; }
-  .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .who-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; margin-bottom: 8px; }
-  .who-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 8px 4px; }
-  .who-gallery .photo { margin: 0; padding: 10px; background: var(--white); }
-  .who-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-  .who-gallery figcaption { padding: 10px 2px 2px; font-size: 14px; line-height: 1.35; color: var(--caption); }
-  .who-diagram { margin: 0 0 28px; padding: 16px; background: var(--grey); }
+  /* Team: two tilted snapshots with name tags, a small note in between. */
+  .team { position: relative; display: grid; grid-template-columns: 1fr 1.1fr 1fr; align-items: center; gap: 40px; padding-top: 16px; padding-bottom: 56px; }
+  .pol { margin: 0; padding: 12px 12px 16px; background: var(--white); border-radius: 6px; }
+  .pol img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; object-position: center 25%; border-radius: 3px; }
+  .pol figcaption { display: flex; justify-content: center; padding-top: 14px; }
+  .tag { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--lime); font-size: 20px; font-weight: 400; letter-spacing: .02em; }
+  .team-note { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .team-note p { margin: 0; font-size: 18px; line-height: 1.5; max-width: 320px; }
+  .team-note strong { font-weight: 500; color: var(--green); }
+  .sticker { display: inline-block; padding: 10px 22px; background: var(--pink); color: var(--green); border-radius: 999px; font-size: 22px !important; font-weight: 500; transform: rotate(-4deg); }
+  .deco-ill { position: absolute; top: -40px; right: 6%; width: 90px; height: auto; transform: rotate(8deg); }
+
+  /* Mentor and partner as two felt cards. */
+  .duo { display: grid; grid-template-columns: 1fr 1.6fr; gap: 28px; padding-bottom: 64px; }
+  .chip-card { margin: 0; padding: 28px 30px; border-radius: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .chip-card p { margin: 0; font-size: 17px; line-height: 1.5; }
+  .chip-card .eyebrow { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+  .chip-card .big { font-size: 26px; line-height: 1.2; font-weight: 400; }
+  .chip-card .big a { color: var(--black); text-decoration-color: var(--red); text-underline-offset: 5px; }
+  .chip-card .big a:hover { color: var(--green); }
+  .mentor { background: var(--cream); transform: rotate(-1deg); }
+  .partner { background: var(--pink); transform: rotate(0.6deg); }
+
+  /* Photo strip on the site's grey band. */
+  .moments { background: var(--grey); padding: 48px 0 56px; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .pol.small img { aspect-ratio: 4 / 5; }
+  .pol.small figcaption { font-size: 14px; color: var(--caption); padding-top: 10px; }
+
+  /* Framework. */
+  .framework { padding-top: 64px; padding-bottom: 72px; }
+  .frame-head { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; margin-bottom: 20px; }
+  .frame-sub { margin: 0; font-size: 22px; font-weight: 400; color: var(--green); }
+  .frame-intro { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.5; }
+  .who-diagram { margin: 0 0 28px; }
   .who-diagram svg { display: block; width: 100%; height: auto; max-width: 900px; margin: 0 auto; }
-  @media (max-width: 900px) { .who-gallery { grid-template-columns: 1fr 1fr; } }
-  .who-card h3, .who-name { margin: 0; font-size: 26px; font-weight: 400; }
-  .who-card p, .panel p { margin: 0; font-size: 17px; line-height: 1.5; }
-  .panel .side-label { margin-bottom: 4px; font-size: 14px; }
-  .panel .who-lead { font-size: 20px; line-height: 1.5; }
-  .who-intro { max-width: 760px; margin: 0 0 24px; font-size: 19px; line-height: 1.5; }
   .who-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
-  @media (max-width: 1100px) { .who-steps { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
-  .who-steps a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 16px; background: var(--cream); color: var(--black); text-decoration: none; }
+  .who-steps a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 16px; background: var(--cream); color: var(--black); text-decoration: none; border-radius: 14px; }
   .who-steps a:hover { background: var(--lime); color: var(--black); }
   .who-num { font-size: 14px; letter-spacing: .08em; color: var(--green); }
   .who-step-name { font-size: 20px; font-weight: 400; }
-  .who-step-blurb { font-size: 16px; line-height: 1.4; }
-  @media (max-width: 760px) { .who-grid { grid-template-columns: 1fr; } }
+  .who-step-blurb { font-size: 15px; line-height: 1.4; }
+
+  @media (max-width: 1100px) { .who-steps { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+  @media (max-width: 900px) {
+    .team { grid-template-columns: 1fr 1fr; }
+    .team-note { grid-column: 1 / -1; order: -1; }
+    .duo { grid-template-columns: 1fr; }
+    .strip { grid-template-columns: 1fr 1fr; }
+  }
 </style>
