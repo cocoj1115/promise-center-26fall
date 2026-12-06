@@ -119,12 +119,12 @@ export const TOOLS = [
   },
   {
     slug: 'tech-playground', slide: { week: 3, page: 13, id: 'survey_experience' }, zone: 2, name: 'Tech playground', session: '3–4', time: '30–40 min', group: 'Pairs',
-    what: 'Kids try QR codes, AI and code at four short stations. After each station, they explain how that tool could help with the cleanup problem. This experience helps kids choose the right tool for their own idea later.',
+    what: 'Kids try QR codes, AI and code at four short stations. This activity builds a basic awareness of the technology options available to them. After each station, kids talk about how that tool could help with the cleanup problem.',
     intro: 'Kids can only choose among tools they have actually used. Four short, free stations give them a feel for QR codes, AI and code.',
     why: [
-      ['Try it before choosing it', 'Kids who have never used AI imagine it can do anything. A few rounds of Quick, Draw! show them it guesses, and sometimes guesses wrong.'],
+      ['Show kids their options', 'Most kids know phones and video games. The stations show them three more kinds of technology they can build with: QR codes, AI and code.'],
       ['Give each tool a job', 'A QR code **opens information**. AI **recognizes things**. Code **controls steps**. Kids leave with one plain sentence for each tool.'],
-      ['Set up the design step', 'In Session 4, kids pick a tool for their own idea and compare cost and effort with the Toolbox cards. They need this hands-on experience to make that choice.'],
+      ['Prepare for the design step', 'In Session 4, kids pick a tool for their own idea. They can only pick from the options they know.'],
     ],
     materials: ['2 laptops and 2 iPads for about 5 kids', 'Printed QR clue cards', 'quickdraw.withgoogle.com', 'Code.org AI for Oceans', 'blockly.games/maze'],
     steps: [
