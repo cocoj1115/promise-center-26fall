@@ -3,6 +3,35 @@ import Base from '../layouts/Base.astro';
 import Lettering from '../components/Lettering.astro';
 import { ZONES } from '../data/toolkit.js';
 const base = import.meta.env.BASE_URL;
+const img = (f) => `${base}who/${f}`;
+
+// Framework diagram: seven steps on a loop around "People".
+const CX = 420, CY = 270, RX = 320, RY = 190;
+const angles = [-150, -98, -46, 6, 58, 110, 162];
+const nodes = ZONES.map((z, i) => {
+  const a = (angles[i] * Math.PI) / 180;
+  const x = CX + RX * Math.cos(a), y = CY + RY * Math.sin(a);
+  const label = z.name.toUpperCase();
+  const w = Math.max(label.length * 10.5 + 56, 120);
+  return { ...z, x, y, label, w };
+});
+const arcs = nodes.slice(0, -1).map((n, i) => {
+  const m = nodes[i + 1];
+  const a1 = (angles[i] * Math.PI) / 180, a2 = (angles[i + 1] * Math.PI) / 180;
+  const pad = 0.2;
+  const p1 = [CX + RX * Math.cos(a1 + pad), CY + RY * Math.sin(a1 + pad)];
+  const p2 = [CX + RX * Math.cos(a2 - pad), CY + RY * Math.sin(a2 - pad)];
+  return `M${p1[0].toFixed(1)} ${p1[1].toFixed(1)} A${RX} ${RY} 0 0 1 ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+});
+const t6 = nodes[5], t4 = nodes[3];
+const loop = `M${(t6.x - 10).toFixed(1)} ${(t6.y - 46).toFixed(1)} Q ${CX + 120} ${CY + 40} ${(t4.x - 70).toFixed(1)} ${(t4.y + 30).toFixed(1)}`;
+
+const gallery = [
+  ['session-selfie.jpg', 'A selfie during a Friday session at the Promise Center'],
+  ['ozobot.jpg', 'Kids drew paths for Ozobot robots at a community event'],
+  ['festival-portrait.jpg', 'A student at the Promise Center community event'],
+  ['festival-gorilla.jpg', 'Kids and a costumed gorilla at the community event'],
+];
 ---
 <Base title="Who we are" current="who" description="The CMU team, course and community partner behind the Promise Center Toolkit.">
   <section class="hero">
@@ -15,11 +44,13 @@ const base = import.meta.env.BASE_URL;
     <h2 id="team-h" class="who-h">The teaching team</h2>
     <div class="who-grid">
       <article class="panel panel-grey who-card">
+        <img class="who-photo felt" src={img('coco.jpg')} alt="Coco Jiang with a student at the Promise Center" loading="lazy" />
         <p class="side-label">Co-instructor</p>
         <h3>Coco Jiang</h3>
         <p>Master’s student in Educational Technology and Applied Learning Science (METALS) at the Human-Computer Interaction Institute (HCII), Carnegie Mellon University.</p>
       </article>
       <article class="panel panel-grey who-card">
+        <img class="who-photo felt" src={img('kang.jpg')} alt="Kang Tan (right, in glasses) with Coco and a student" loading="lazy" style="object-position: center 0%" />
         <p class="side-label">Co-instructor</p>
         <h3>Kang Tan</h3>
         <p>Master’s student in Educational Technology and Applied Learning Science (METALS) at the Human-Computer Interaction Institute (HCII), Carnegie Mellon University.</p>
@@ -52,9 +83,48 @@ const base = import.meta.env.BASE_URL;
     </div>
   </section>
 
+  <section class="wrap who-section" aria-labelledby="moments-h">
+    <h2 id="moments-h" class="who-h">Moments from the fall</h2>
+    <div class="who-gallery">
+      {gallery.map(([f, cap], i) => (
+        <figure class="photo felt" style={`transform: rotate(${[-1.5, 1, -0.8, 1.6][i]}deg)`}>
+          <img src={img(f)} alt={cap} loading="lazy" />
+          <figcaption>{cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
   <section class="wrap who-section" aria-labelledby="frame-h" style="padding-bottom: 72px">
     <h2 id="frame-h" class="who-h">Our framework: human-centered technology design</h2>
     <p class="who-intro">Human-centered technology design starts with people. Kids first find out what someone needs, and they choose a technology only after that. The toolkit follows seven steps, and every tool belongs to one of them.</p>
+    <figure class="who-diagram">
+      <svg viewBox="0 0 840 540" role="img" aria-labelledby="diag-t diag-d">
+        <title id="diag-t">Human-centered technology design</title>
+        <desc id="diag-d">People sit at the center. Seven steps go around them in order: Listen, Explore, Ideate, Prototype, Build, Test and Improve, Share. A dashed arrow goes from Test and Improve back to Prototype.</desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#337657" />
+          </marker>
+        </defs>
+        <ellipse filter="url(#felt)" cx={CX} cy={CY} rx="150" ry="96" fill="#f9d7e5" />
+        <text x={CX} y={CY - 14} text-anchor="middle" fill="#337657" style="font-family: var(--font); font-size: 34px; font-weight: 700; letter-spacing: .06em">PEOPLE</text>
+        <text x={CX} y={CY + 16} text-anchor="middle" fill="#000" style="font-family: var(--font); font-size: 15px">Every step starts with</text>
+        <text x={CX} y={CY + 36} text-anchor="middle" fill="#000" style="font-family: var(--font); font-size: 15px">the people we design for.</text>
+        {arcs.map((d) => <path d={d} fill="none" stroke="#337657" stroke-width="3" marker-end="url(#arrow)" />)}
+        <path d={loop} fill="none" stroke="#e45454" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow)" />
+        <text x={CX + 10} y={CY + 122} text-anchor="middle" fill="#e45454" style="font-family: var(--font); font-size: 14px">Change one thing,</text>
+        <text x={CX + 10} y={CY + 140} text-anchor="middle" fill="#e45454" style="font-family: var(--font); font-size: 14px">then test again</text>
+        {nodes.map((n) => (
+          <a class="zl" href={`${base}#${n.slug}`}>
+            <ellipse filter="url(#felt)" cx={n.x} cy={n.y} rx={n.w / 2} ry="34" fill="#d2f6a2" />
+            <circle cx={n.x - n.w / 2 + 26} cy={n.y} r="12" fill="#e45454" />
+            <text x={n.x - n.w / 2 + 26} y={n.y} dy="5" text-anchor="middle" fill="#fff" style="font-family: var(--font); font-size: 13px; font-weight: 700">{n.num}</text>
+            <text x={n.x - n.w / 2 + 44} y={n.y} dy="5" fill="#000" style="font-family: var(--font); font-size: 15px; letter-spacing: .05em">{n.label}</text>
+          </a>
+        ))}
+      </svg>
+    </figure>
     <ol class="who-steps">
       {ZONES.map((z) => (
         <li>
@@ -73,6 +143,14 @@ const base = import.meta.env.BASE_URL;
   .who-section { padding-top: 24px; padding-bottom: 40px; }
   .who-h { margin: 0 0 20px; font-size: 30px; font-weight: 400; }
   .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .who-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; margin-bottom: 8px; }
+  .who-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 8px 4px; }
+  .who-gallery .photo { margin: 0; padding: 10px; background: var(--white); }
+  .who-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .who-gallery figcaption { padding: 10px 2px 2px; font-size: 14px; line-height: 1.35; color: var(--caption); }
+  .who-diagram { margin: 0 0 28px; padding: 16px; background: var(--grey); }
+  .who-diagram svg { display: block; width: 100%; height: auto; max-width: 900px; margin: 0 auto; }
+  @media (max-width: 900px) { .who-gallery { grid-template-columns: 1fr 1fr; } }
   .who-card h3, .who-name { margin: 0; font-size: 26px; font-weight: 400; }
   .who-card p, .panel p { margin: 0; font-size: 17px; line-height: 1.5; }
   .panel .side-label { margin-bottom: 4px; font-size: 14px; }
