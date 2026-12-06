@@ -63,7 +63,13 @@ export const TOOLS = [
   {
     slug: 'ask-listen-look-find', slide: { week: 2, page: 16, id: 'w2_s14_ask_listen' }, zone: 1, name: 'Ask, listen, look, find', session: 2, time: '15 min', group: 'Pairs',
     what: 'A four-step routine, four follow-up questions and an “I heard you say…” frame.',
-    intro: 'Kids learn to understand a person before they suggest anything. The routine is ask, listen, look, find, and the rule is: no solutions yet.',
+    intro: 'A short routine for understanding a person before jumping to a fix: ask, listen, look, find. The one rule is no solutions yet.',
+    why: [
+      ['Big ideas hide real needs.', 'Kids’ first ideas are big and vague. “A robot to help people” could mean a hundred things. One follow-up question turns it into a real moment: when it happens, what the person does now, and why it matters to them.'],
+      ['It slows down the rush to build.', 'Kids this age want to jump straight to the robot. “No solutions yet” gives them permission to stay curious about the person first, which is the heart of human-centered design.'],
+      ['Listening becomes something you can see.', '“I heard you say… Did we understand correctly?” asks kids to repeat the details back and check, instead of just waiting for their turn to talk.'],
+      ['It sets up what comes next.', 'Right after this, kids head out as Promise Center detectives and use the same four moves with staff to find one real moment that could be better.'],
+    ],
     materials: ['The four questions on a slide or card', 'Paper for notes'],
     steps: [
       ['Introduce the routine', 'ASK a question, LISTEN to remember, LOOK to notice, FIND a possible need. Say it out loud: no solutions yet.'],

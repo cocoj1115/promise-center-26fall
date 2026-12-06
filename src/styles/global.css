@@ -175,3 +175,8 @@ img { max-width: 100%; display: block; }
 .media figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 2px 2px; font-size: 14px; color: var(--caption); }
 .media figcaption a { color: var(--green); }
 @media (max-width: 760px) { .media-grid { grid-template-columns: 1fr; } }
+.why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.why { padding: 24px 26px; background: var(--cream); }
+.why h3 { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+.why p { margin: 0; font-size: 17px; line-height: 1.5; }
+@media (max-width: 760px) { .why-grid { grid-template-columns: 1fr; } }
