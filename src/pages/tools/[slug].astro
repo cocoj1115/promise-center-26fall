@@ -72,9 +72,9 @@ const titleHeight = tool.name.length > 16 ? 80 : 110;
   {tool.why && (
     <section class="wrap" aria-labelledby="why-h" style="padding-bottom: 48px">
       <h2 id="why-h" style="margin: 0 0 20px; font-size: 30px; font-weight: 400">Why do this activity?</h2>
-      <div class="why-grid">
+      <div class="why-panel felt">
         {tool.why.map(([head, body]) => (
-          <div class="why felt"><h3>{head}</h3><p>{body}</p></div>
+          <div class="why"><h3>{head}</h3><p>{body}</p></div>
         ))}
       </div>
     </section>
