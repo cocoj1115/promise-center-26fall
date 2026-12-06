@@ -117,6 +117,14 @@ img { max-width: 100%; display: block; }
 .panel-cream { background: var(--cream); }
 .slide-preview { display: block; border-radius: 12px; overflow: hidden; background: #fff; line-height: 0; }
 .slide-preview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+/* Tool page side panel */
+.side { gap: 28px; }
+.side-label { margin: 0 0 10px; font-size: 14px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
+.side-lead { margin: 0; font-size: 20px; line-height: 1.45; }
+.side-block { padding-top: 24px; border-top: 1px solid rgba(51, 118, 87, .25); }
+.side-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.4; }
+.dl-link { display: inline-flex; gap: 8px; margin-top: 16px; font-size: 16px; font-weight: 400; text-underline-offset: 3px; }
+.side-cta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
 a.slide-preview { transition: transform .15s ease; }
 a.slide-preview:hover, a.slide-preview:focus-visible { transform: translateY(-2px); }
 .panel-pink { background: var(--pink); }

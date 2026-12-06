@@ -63,24 +63,27 @@ const numbered = tool.steps.map((st) => {
           <p style="margin: 0; font-size: 20px; line-height: 1.5">{tool.what}</p>
         )}
       </div>
-      <div class="panel panel-cream" style="flex: 2 1 340px; gap: 24px">
+      <div class="panel panel-cream side" style="flex: 2 1 340px">
         {(preview || tool.evidenceCard) && (
-          <p style="margin: 0; font-size: 19px; line-height: 1.5">{tool.what}</p>
+          <div>
+            <p class="side-label">The activity</p>
+            <p class="side-lead">{tool.what}</p>
+          </div>
         )}
-        <div style="display: flex; flex-direction: column; gap: 14px">
-          <p style="margin: 0; font-size: 30px; line-height: 1; font-weight: 400">YOU NEED</p>
-          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.4">
+        <div class="side-block">
+          <p class="side-label">You need</p>
+          <ul class="side-list">
             {tool.materials.map((m) => <li>{m}</li>)}
           </ul>
-        </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 4px">
           {tool.downloads && tool.downloads.map((d) => (
-            <a class="btn btn-outline felt" href={`${base}downloads/${d.file}`} download>{d.label}</a>
+            <a class="dl-link" href={`${base}downloads/${d.file}`} download><span aria-hidden="true">↓</span> {d.label}</a>
           ))}
+        </div>
+        <div class="side-cta">
           {tool.tutorial ? (
             <a class="btn btn-solid" href={tool.tutorial.url} target="_blank" rel="noopener">{tool.tutorial.label} ↗</a>
           ) : showSlides ? (
-            <a class="btn btn-solid" href={slidesUrl} target="_blank" rel="noopener">See it in the slides · Week {tool.slide.week}, slide {tool.slide.page}</a>
+            <a class="btn btn-solid" href={slidesUrl} target="_blank" rel="noopener">Open the slides · Week {tool.slide.week}, slide {tool.slide.page}</a>
           ) : (
             <span class="btn btn-solid" aria-disabled="true">Slides coming soon</span>
           )}
