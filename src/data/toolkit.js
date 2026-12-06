@@ -34,10 +34,10 @@ export const TOOLS = [
     slug: 'common-ground-game', slide: { week: 1, page: 23, id: 'p7' }, zone: 1, name: 'Common Ground Game', session: 1, time: '10–15 min', group: 'Whole group',
     what: 'Kids take turns: “My name is __ and I __.” Anyone with a match calls “Connection!” The class aims for 10.',
     intro: 'A first-day warm-up that gets kids talking to each other.',
-    downloads: [{ label: 'Download the four-square sheet (PDF)', file: 'four-square-sheet.pdf' }],
-    materials: ['A four-square sheet per kid', 'Pencils or markers', 'A visible counter or timer (we used classroomscreen.com)'],
+    downloads: [{ label: 'Download the four-square sheet (PDF)', file: 'all-about-me-four-square.pdf' }],
+    materials: ['An “All About Me” four-square sheet per kid', 'Pencils or markers', 'A visible counter or timer (we used classroomscreen.com)'],
     steps: [
-      ['Warm up on paper', 'Each kid writes or draws in every box of a four-square sheet. Give them three minutes.'],
+      ['Warm up on paper', 'Each kid fills the four squares (name, favorite food, favorite game, sport or hobby, and a technology they like) by writing or drawing. Give them three minutes.'],
       ['Take turns sharing', 'Each kid says: “My name is ____, and I ____.”'],
       ['Call connections', 'Same or similar answer? Raise a hand and say “Connection!” for one point. No match? Ask one follow-up question, which also earns a point.'],
       ['Chase a class goal', 'Aim for 10 connections and keep the count where everyone can see it.'],
