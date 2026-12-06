@@ -65,9 +65,9 @@ export const TOOLS = [
     what: 'A four-step routine, four follow-up questions and an “I heard you say…” frame.',
     intro: 'A short routine for understanding a person before jumping to a fix: ask, listen, look, find.',
     why: [
-      ['Big ideas hide real needs.', 'Kids’ first ideas might be big. “A robot to help people” could mean a hundred things. We can help turn their ideas into actionable solutions by asking things like when it happens, what the person does now, and why it matters to them.'],
-      ['It slows down the rush to build.', 'Kids this age want to jump straight to the robot. “No solutions yet” gives them permission to stay curious about the person first, which is the heart of human-centered design.'],
-      ['Listening becomes something you can see.', '“I heard you say… Did we understand correctly?” asks kids to repeat the details back and check, instead of just waiting for their turn to talk.'],
+      ['Big ideas hide real needs.', 'Kids’ first ideas might be big. “A robot to help people” could mean **a hundred things**. We can help turn their ideas into actionable solutions by asking things like **when it happens, what the person does now, and why it matters to them**.'],
+      ['It slows down the rush to build.', 'Kids this age want to jump straight to the robot. “No solutions yet” gives them permission to **stay curious about the person first**, which is the heart of human-centered design.'],
+      ['Listening becomes something you can see.', '“I heard you say… Did we understand correctly?” asks kids to **repeat the details back and check**, instead of just waiting for their turn to talk.'],
     ],
     materials: ['The four questions on a slide or card', 'Paper for notes'],
     steps: [

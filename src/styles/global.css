@@ -179,3 +179,4 @@ img { max-width: 100%; display: block; }
 .why h3 { margin: 0 0 6px; font-size: 18px; font-weight: 700; }
 .why p { margin: 0; font-size: 16px; line-height: 1.5; }
 @media (max-width: 860px) { .why-panel { grid-template-columns: 1fr; gap: 20px; } }
+.why p strong { font-weight: 700; }
