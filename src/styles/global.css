@@ -115,6 +115,10 @@ img { max-width: 100%; display: block; }
 .panel { padding: 36px 32px; display: flex; flex-direction: column; gap: 16px; }
 .panel-grey { background: var(--grey); }
 .panel-cream { background: var(--cream); }
+.slide-preview { display: block; margin-bottom: 8px; border-radius: 12px; overflow: hidden; background: #fff; line-height: 0; }
+.slide-preview img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+a.slide-preview { transition: transform .15s ease; }
+a.slide-preview:hover, a.slide-preview:focus-visible { transform: translateY(-2px); }
 .panel-pink { background: var(--pink); }
 .ev-card { background: var(--white); border-radius: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: hidden; }
 .ev-card > div { padding: 20px; display: flex; flex-direction: column; gap: 10px; }

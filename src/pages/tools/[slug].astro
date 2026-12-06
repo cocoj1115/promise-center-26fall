@@ -4,6 +4,7 @@ import Lettering from '../../components/Lettering.astro';
 import Comments from '../../components/Comments.astro';
 import { TOOLS, SLIDES, zoneOf, sessionLabel } from '../../data/toolkit.js';
 import { SHOW_SLIDE_LINKS } from '../../config.js';
+import { existsSync } from 'node:fs';
 
 export function getStaticPaths() {
   return TOOLS.map((tool, i) => ({ params: { slug: tool.slug }, props: { tool, prev: TOOLS[i - 1] ?? null, next: TOOLS[i + 1] ?? null } }));
@@ -15,6 +16,8 @@ const zone = zoneOf(tool);
 const deckId = tool.slide ? SLIDES[tool.slide.week] : null;
 const slidesUrl = deckId ? `https://docs.google.com/presentation/d/${deckId}/edit#slide=id.${tool.slide.id}` : null;
 const showSlides = SHOW_SLIDE_LINKS && slidesUrl;
+const preview = tool.slide && existsSync(`public/slides/${tool.slug}.jpg`) ? `${base}slides/${tool.slug}.jpg` : null;
+const previewLabel = tool.slide ? `Week ${tool.slide.week}, slide ${tool.slide.page}` : '';
 const titleHeight = tool.name.length > 16 ? 80 : 110;
 let __n = 0;
 const numbered = tool.steps.map((st) => {
@@ -39,6 +42,15 @@ const numbered = tool.steps.map((st) => {
   <section class="wrap" style="padding-bottom: 64px">
     <div class="spread">
       <div class="panel panel-grey" style="flex: 3 1 520px">
+        {preview && (
+          showSlides ? (
+            <a class="slide-preview felt" href={slidesUrl} target="_blank" rel="noopener" aria-label={`Open the slide: ${previewLabel}`}>
+              <img src={preview} alt={`Slide preview for ${tool.name}`} width="1600" height="900" loading="lazy" decoding="async" />
+            </a>
+          ) : (
+            <div class="slide-preview felt"><img src={preview} alt={`Slide preview for ${tool.name}`} width="1600" height="900" loading="lazy" decoding="async" /></div>
+          )
+        )}
         {tool.evidenceCard ? (
           <div class="ev-card felt">
             <div class="felt-rb"><span class="lbl">We heard <em>Ask + Listen</em></span><p>______ told us that ______________.</p></div>

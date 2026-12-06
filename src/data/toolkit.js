@@ -31,7 +31,7 @@ export const ZONES = [
 export const TOOLS = [
   // ---------- Zone 1: Listen ----------
   {
-    slug: 'common-ground-game', slide: { week: 1, page: 23, id: 'p7' }, zone: 1, name: 'Common Ground Game', session: 1, time: '10–15 min', group: 'Whole group',
+    slug: 'common-ground-game', slide: { week: 1, page: 25, id: 'h3198b31fa6dc772b_28_4' }, zone: 1, name: 'Common Ground Game', session: 1, time: '10–15 min', group: 'Whole group',
     what: 'Kids take turns: “My name is __ and I __.” Anyone with a match calls “Connection!” The class aims for 10.',
     intro: 'A first-day warm-up that gets kids talking to each other.',
     downloads: [{ label: 'Download the four-square sheet (PDF)', file: 'all-about-me-four-square.pdf' }],
@@ -45,7 +45,7 @@ export const TOOLS = [
     note: { label: 'From our session · Session 1', text: 'Kids quickly found connections in food and sports. This was one of the most engaged moments of the first day.' },
   },
   {
-    slug: 'light-up-name-tag', slide: { week: 1, page: 25, id: 'h3198b31fa6dc772b_28_4' }, zone: 1, name: 'Light-up name tag', tutorial: { label: 'See the step-by-step tutorial', url: 'https://www.makerspaces.com/vsc/' }, session: 1, time: '25 min', group: 'Each kid',
+    slug: 'light-up-name-tag', slide: { week: 1, page: 27, id: 'h3198b31fa6dc772b_28_13' }, zone: 1, name: 'Light-up name tag', tutorial: { label: 'See the step-by-step tutorial', url: 'https://www.makerspaces.com/vsc/' }, session: 1, time: '25 min', group: 'Each kid',
     what: 'Each kid lights an LED with a coin battery on their own name tag.',
     intro: 'Opens up what “technology” means. Kids make something they can hold and wear in one sitting, and learn the three parts of a circuit.',
     materials: ['Card stock and markers', 'One LED per kid', 'One coin cell battery per kid', 'Conductive tape or foil', 'Clear tape'],
