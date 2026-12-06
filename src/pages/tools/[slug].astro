@@ -90,7 +90,7 @@ const titleHeight = tool.name.length > 16 ? 80 : 110;
     </section>
   )}
 
-  <section class="wrap" style="padding: 64px 24px 24px">
+  <section class="wrap" style="padding: 0 24px 24px">
     <Comments id={`tool-${tool.slug}`} title={tool.name} />
     <nav class="prev-next" aria-label="More tools">
       {prev ? <a href={`${base}tools/${prev.slug}/`}>Previous: {prev.name}</a> : <span></span>}
