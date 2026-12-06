@@ -124,7 +124,7 @@ export const TOOLS = [
     why: [
       ['Show kids their options', 'Most kids know phones and video games. The stations show them three more kinds of technology they can build with: QR codes, AI and code.'],
       ['Give each tool a job', 'A QR code **opens information**. AI **recognizes things**. Code **controls steps**. Kids leave with one plain sentence for each tool.'],
-      ['Prepare for the design step', 'In Session 4, kids pick a tool for their own idea. They can only pick from the options they know.'],
+      ['Learn that AI is not perfect', 'Kids who have never used AI imagine it can do anything. A few rounds of Quick, Draw! show them that AI guesses, and sometimes it guesses wrong.'],
     ],
     materials: ['2 laptops and 2 iPads for about 5 kids', 'Printed QR clue cards', 'quickdraw.withgoogle.com', 'Code.org AI for Oceans', 'blockly.games/maze'],
     steps: [
