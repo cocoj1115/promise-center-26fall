@@ -42,7 +42,7 @@ export const TOOLS = [
       ['Call connections', 'Same or similar answer? Raise a hand and say “Connection!” for one point. No match? Ask one follow-up question, which also earns a point.'],
       ['Chase a class goal', 'Aim for 10 connections and keep the count where everyone can see it.'],
     ],
-    note: { label: 'From our session · Session 1', text: 'Kids quickly found connections in food and sports. This was one of the most engaged moments of the first day.' },
+    note: { label: 'From our session', text: 'Kids quickly found connections in food and sports. This was one of the most engaged moments of the first day.' },
   },
   {
     slug: 'light-up-name-tag', slide: { week: 1, page: 27, id: 'h3198b31fa6dc772b_28_13' }, zone: 1, name: 'Light-up name tag', tutorial: { label: 'See the step-by-step tutorial', url: 'https://www.makerspaces.com/vsc/' }, session: 1, time: '25 min', group: 'Each kid',
@@ -58,7 +58,7 @@ export const TOOLS = [
       ['Build the tag', 'Kids decorate their name, then connect the LED legs to both sides of the battery and tape it in place.'],
       ['Check what they learned', 'Next session, ask: What must touch? What happens if there is a gap?'],
     ],
-    note: { label: 'What went awry · Session 1', text: 'We had not sorted the materials ahead of time, so setup ate into making time.', next: 'Pre-pack one small kit per kid before class.' },
+    note: { label: 'What went awry', text: 'We had not sorted the materials ahead of time, so setup ate into making time.', next: 'Pre-pack one small kit per kid before class.' },
   },
   {
     slug: 'ask-listen-look-find', slide: { week: 2, page: 16, id: 'w2_s14_ask_listen' }, zone: 1, name: 'Ask, listen, look, find', session: 2, time: '40 min', group: 'Pairs, then teams of 3–4',
@@ -86,7 +86,7 @@ export const TOOLS = [
       ['Share in one minute per team', 'Show one photo, say what you heard, say what you saw, explain what might need to be better. Evidence first: no solution ideas yet.'],
     ],
     lookFor: ['Wait', 'Search', 'Remember', 'Repeat', 'Carry', 'Clean', 'Ask for help', 'Move around'],
-    note: { label: 'What went awry · Session 2', text: 'Kids needed an adult prompt for almost every step and rarely asked follow-up questions on their own.', next: 'Rehearse one question and one follow-up per pair before they try it for real.' },
+    note: { label: 'What went awry', text: 'Kids needed an adult prompt for almost every step and rarely asked follow-up questions on their own.', next: 'Rehearse one question and one follow-up per pair before they try it for real.' },
   },
 
 
@@ -103,7 +103,7 @@ export const TOOLS = [
       ['Turn a want into a need', 'Take “a robot guide” and ask why: Who needs help? What is hard? What should improve? The need: people need help finding the right room.'],
       ['Name the habit', 'Good designers start with people. Listen first, design technology later.'],
     ],
-    note: { label: 'What went awry · Session 3', text: 'Kids competed to answer first and argued about whose answer was right. Some raised hands before they had thought.', next: 'Use Think Time: ask, ten quiet seconds with hands down, tell a partner, then call on someone.' },
+    note: { label: 'What went awry', text: 'Kids competed to answer first and argued about whose answer was right. Some raised hands before they had thought.', next: 'Use Think Time: ask, ten quiet seconds with hands down, tell a partner, then call on someone.' },
   },
   {
     slug: 'one-problem-three-ideas', slide: { week: 3, page: 12, id: 'pc3_compare_before' }, zone: 2, name: 'One problem, three ideas', session: 3, time: '10 min', group: 'Whole group',
@@ -142,7 +142,7 @@ export const TOOLS = [
       ]],
       ['Connect back', 'After each station: how could this help with our problem, and what would it still need?'],
     ],
-    note: { label: 'What went awry · Session 3', text: 'Quick, Draw! kept misreading one boy’s drawings; he got upset and stopped. Others called the AI “stupid”.', next: 'Turn it into a question: what did the AI misunderstand? Did we explain it clearly, or did it read it wrong?' },
+    note: { label: 'What went awry', text: 'Quick, Draw! kept misreading one boy’s drawings; he got upset and stopped. Others called the AI “stupid”.', next: 'Turn it into a question: what did the AI misunderstand? Did we explain it clearly, or did it read it wrong?' },
   },
   {
     slug: 'toolbox-cards', slide: { week: 4, page: 12, id: 'h44dd4398d5987e0a_0_46' }, zone: 2, name: 'Toolbox cards', session: 4, time: '15 min', group: 'Teams',
@@ -155,7 +155,7 @@ export const TOOLS = [
       ['Teams rank the rest', 'How hard is each tool to make? How much does it cost?'],
       ['Talk about disagreements', 'Kids may rank differently from you, often for good reasons.'],
     ],
-    note: { label: 'From our session · Session 4', text: 'A 13-year-old argued that a QR code could be expensive, because you need a website and a device to scan it. He was right, and it led to a good talk about cheaper ways to use QR codes.' },
+    note: { label: 'From our session', text: 'A 13-year-old argued that a QR code could be expensive, because you need a website and a device to scan it. He was right, and it led to a good talk about cheaper ways to use QR codes.' },
   },
 
   // ---------- Zone 3: Ideate ----------
@@ -187,7 +187,7 @@ export const TOOLS = [
       ]],
       ['Talk about the top ideas', 'Point to the drawings with the most dots. Each artist explains their idea in one or two sentences. Then move to the Budget and time check.'],
     ],
-    note: { label: 'From our session · Session 5', text: 'Ideas went everywhere: use an iPad, train an AI, search Google, or just teach Sam directly. Kids brought up budget and resources themselves when we asked which ideas we could actually build.' },
+    note: { label: 'From our session', text: 'Ideas went everywhere: use an iPad, train an AI, search Google, or just teach Sam directly. Kids brought up budget and resources themselves when we asked which ideas we could actually build.' },
   },
   {
     slug: 'budget-and-time-check', slide: { week: 4, page: 21, id: 'h44dd4398d5987e0a_0_78' }, zone: 3, name: 'Budget and time check', session: 5, time: '10 min', group: 'Whole group',
@@ -214,7 +214,7 @@ export const TOOLS = [
       ['Match', 'Match all four pairs with a partner, checking the anchor chart.'],
       ['Explain', 'Each pair says: “These match because ___.”'],
     ],
-    note: { label: 'What went awry · Session 5', text: 'One team copied the example and finished very fast. In the other, one boy wanted his own design, which took a lot of time and attention.', next: 'Let kids go their own way, with a time limit and a short checklist of what the board needs.' },
+    note: { label: 'What went awry', text: 'One team copied the example and finished very fast. In the other, one boy wanted his own design, which took a lot of time and attention.', next: 'Let kids go their own way, with a time limit and a short checklist of what the board needs.' },
   },
   {
     slug: 'tell-the-ai-prompts', slide: { week: 5, page: 21, id: 's5_ai' }, zone: 4, name: 'Tell-the-AI prompts', session: '5–6', time: '15 min', group: 'Teams',
@@ -229,7 +229,7 @@ export const TOOLS = [
       ]],
       ['Have a backup', 'If the AI takes more than about three minutes, switch to the backup board and keep going.'],
     ],
-    note: { label: 'From our session · Session 6', text: 'The AI flagged a mismatch in one board’s math. Talking it through, we found the boy who wrote it had never learned the distributive property, so we worked through examples together and the team fixed the board.' },
+    note: { label: 'From our session', text: 'The AI flagged a mismatch in one board’s math. Talking it through, we found the boy who wrote it had never learned the distributive property, so we worked through examples together and the team fixed the board.' },
   },
   {
     slug: 'circuit-map', slide: { week: 6, page: 8, id: 's6_phet' }, zone: 4, name: 'Circuit map', session: 6, time: '20 min', group: 'Teams',
@@ -259,7 +259,7 @@ export const TOOLS = [
       ['Make the styluses', 'Loop a wire through a paper clip, tape it to a craft stick, and tape the other ends to the battery.'],
     ],
     credit: { text: 'MIT Edgerton Center K-12 Maker Lab: LED Quiz Boards', url: 'https://k12maker.mit.edu/project/led-quiz-boards' },
-    note: { label: 'What went awry · Session 6', text: 'One group split into individual designs, and pickup interruptions cut building time. One child mostly watched the tutorial video and left early.', next: 'Prepare boards with layouts and contact points ready, build alongside the kids, and give each child a specific job: trace a path, attach a wire, or test a pair.' },
+    note: { label: 'What went awry', text: 'One group split into individual designs, and pickup interruptions cut building time. One child mostly watched the tutorial video and left early.', next: 'Prepare boards with layouts and contact points ready, build alongside the kids, and give each child a specific job: trace a path, attach a wire, or test a pair.' },
   },
 
   // ---------- Zone 6: Test + Improve ----------
