@@ -41,7 +41,7 @@ const numbered = tool.steps.map((st) => {
 
   <section class="wrap" style="padding-bottom: 64px">
     <div class="spread">
-      <div class="panel panel-grey" style="flex: 3 1 520px">
+      <div class="panel panel-grey" style="flex: 3 1 520px; justify-content: center">
         {preview && (
           showSlides ? (
             <a class="slide-preview felt" href={slidesUrl} target="_blank" rel="noopener" aria-label={`Open the slide: ${previewLabel}`}>
@@ -51,17 +51,32 @@ const numbered = tool.steps.map((st) => {
             <div class="slide-preview felt"><img src={preview} alt={`Slide preview for ${tool.name}`} width="1600" height="900" loading="lazy" decoding="async" /></div>
           )
         )}
-        {tool.evidenceCard ? (
+        {tool.evidenceCard && (
           <div class="ev-card felt">
             <div class="felt-rb"><span class="lbl">We heard <em>Ask + Listen</em></span><p>______ told us that ______________.</p></div>
             <div class="felt-b"><span class="lbl">We saw <em>Look</em></span><p>____________________________.</p></div>
             <div class="felt-r think"><span class="lbl">We think <em>Find</em></span><p>Someone may need a way to ________.</p></div>
             <div><span class="lbl">We still need to ask <em>Keep listening</em></span><p>____________________________?</p></div>
           </div>
-        ) : (
+        )}
+        {!preview && !tool.evidenceCard && (
           <p style="margin: 0; font-size: 20px; line-height: 1.5">{tool.what}</p>
         )}
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px">
+      </div>
+      <div class="panel panel-cream" style="flex: 2 1 340px; gap: 24px">
+        {(preview || tool.evidenceCard) && (
+          <p style="margin: 0; font-size: 19px; line-height: 1.5">{tool.what}</p>
+        )}
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <p style="margin: 0; font-size: 30px; line-height: 1; font-weight: 400">YOU NEED</p>
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.4">
+            {tool.materials.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 4px">
+          {tool.downloads && tool.downloads.map((d) => (
+            <a class="btn btn-outline felt" href={`${base}downloads/${d.file}`} download>{d.label}</a>
+          ))}
           {tool.tutorial ? (
             <a class="btn btn-solid" href={tool.tutorial.url} target="_blank" rel="noopener">{tool.tutorial.label} ↗</a>
           ) : showSlides ? (
@@ -70,19 +85,6 @@ const numbered = tool.steps.map((st) => {
             <span class="btn btn-solid" aria-disabled="true">Slides coming soon</span>
           )}
         </div>
-      </div>
-      <div class="panel panel-cream" style="flex: 2 1 340px; gap: 24px">
-        <p style="margin: 0; font-size: 30px; line-height: 1; font-weight: 400">YOU NEED</p>
-        <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.4">
-          {tool.materials.map((m) => <li>{m}</li>)}
-        </ul>
-        {tool.downloads && (
-          <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px">
-            {tool.downloads.map((d) => (
-              <a class="btn btn-outline felt" href={`${base}downloads/${d.file}`} download>{d.label}</a>
-            ))}
-          </div>
-        )}
       </div>
     </div>
   </section>
