@@ -182,7 +182,9 @@ export const TOOLS = [
       ['Draw the missing frame', 'What could help Sam learn or remember it? Kids can draw it or tell a partner.'],
       ['Show the ending', '“7 × 8 = 56! And I can do 7 × 9 too!” Sam solves the next one by himself.'],
       ['Set up a gallery', 'Kids lay their storyboards on the tables, spaced apart so everyone can walk around them.'],
-      ['Run a gallery walk', 'Each kid gets two sticker dots. Kids walk around, look at every drawing, and put their dots on the ideas that would really help Sam.'],
+      ['Run a gallery walk', 'Each kid gets two sticker dots. Kids walk around, look at every drawing, and put their dots on the ideas that would really help Sam.', [
+        { type: 'image', img: 'stations/gallery-walk.jpg', title: 'How to run a gallery walk', source: 'Mud and Ink Teaching' },
+      ]],
       ['Talk about the top ideas', 'Point to the drawings with the most dots. Each artist explains their idea in one or two sentences. Then move to the Budget and time check.'],
     ],
     note: { label: 'From our session · Session 5', text: 'Ideas went everywhere: use an iPad, train an AI, search Google, or just teach Sam directly. Kids brought up budget and resources themselves when we asked which ideas we could actually build.' },
