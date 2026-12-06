@@ -128,7 +128,9 @@ export const TOOLS = [
     ],
     materials: ['2 laptops and 2 iPads for about 5 kids', 'Printed QR clue cards', 'quickdraw.withgoogle.com', 'Code.org AI for Oceans', 'blockly.games/maze'],
     steps: [
-      ['QR treasure hunt', 'Kids scan clues to find a secret word. Ask: what information did the QR code open?'],
+      ['QR treasure hunt', 'Kids scan clues to find a secret word. Ask: what information did the QR code open?', [
+        { type: 'link', url: 'https://docs.google.com/presentation/d/1aLVwWE7_73aFwehHh61h7BJG_r5QX_N6ICyds-5RX_E/edit#slide=id.w2_s18_detectives', img: 'stations/qr-treasure-hunt.jpg', title: 'Week 3, slide 14', source: 'Google Slides' },
+      ]],
       ['Quick, Draw!', 'Kids take turns drawing and watch the AI guess. Ask: what did it recognize?', [
         { type: 'link', url: 'https://quickdraw.withgoogle.com/', img: 'stations/quick-draw.jpg', title: 'Quick, Draw!', source: 'Google' },
       ]],
