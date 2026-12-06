@@ -11,5 +11,5 @@ export const GISCUS = {
   repo: 'cocoj1115/promise-center-26fall',
   repoId: 'R_kgDOV39y_w',
   category: 'Announcements',
-  categoryId: '',
+  categoryId: 'DIC_kwDOV39y_84DMxRv',
 };
