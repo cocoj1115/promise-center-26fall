@@ -14,6 +14,7 @@ const pageTitle = title ? `${title} | Human-Centered Tech for Kids` : 'Human-Cen
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <svg width="0" height="0" aria-hidden="true" style="position: absolute">
       <defs>
         <filter id="felt" x="-5%" y="-5%" width="110%" height="110%">
@@ -31,7 +32,7 @@ const pageTitle = title ? `${title} | Human-Centered Tech for Kids` : 'Human-Cen
         <a href={`${base}who/`} aria-current={current === 'who' ? 'page' : undefined}>Who we are</a>
       </nav>
     </header>
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">

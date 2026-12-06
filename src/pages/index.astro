@@ -24,7 +24,7 @@ const burst = pts.join(' ');
   <section class="hero" id="top">
     <div style="display: flex; align-items: flex-end; justify-content: center; gap: 20px; max-width: 100%">
       <img class="hide-sm" src={ill('elephant-grey.png')} alt="" width="380" height="400" style="height: 150px; width: auto; flex: none" />
-      <Lettering text="Light it up" height={130} maxWidth="100%" />
+      <h1 class="lettering-h"><Lettering text="Light it up" height={130} maxWidth="100%" /></h1>
       <img class="hide-sm" src={ill('bee.png')} alt="" width="400" height="308" style="width: 130px; height: auto; flex: none; align-self: flex-start" />
     </div>
     <p class="hero-statement">A <strong>seven-week project-based learning program</strong> where kids ages 8 to 13 learn <strong>human-centered technology design</strong>.</p>
@@ -44,7 +44,7 @@ const burst = pts.join(' ');
   </div>
 
   <section style="padding: 80px 24px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; position: relative">
-    <Lettering text="7 Zones" height={70} label="Seven zones" />
+    <h2 class="lettering-h"><Lettering text="7 Zones" height={70} label="Seven zones" /></h2>
     <p class="lede">The program follows seven zones, and each zone has hands-on activities you can run with your kids. Pick a zone and try it out!</p>
   </section>
 
@@ -58,7 +58,7 @@ const burst = pts.join(' ');
         </ol>
       </nav>
       <div class="brochure-map">
-        <svg viewBox="0 0 840 520" role="img" aria-labelledby="map-title">
+        <svg viewBox="0 0 840 520" role="group" aria-labelledby="map-title">
           <title id="map-title">Map of the seven zones</title>
           <path filter="url(#felt)" d="M-20 120 C 160 60, 260 200, 420 150 S 700 40, 860 130" fill="none" stroke="#f9d7e5" stroke-width="22" stroke-linecap="round" />
           <path filter="url(#felt)" d="M-20 380 C 140 300, 300 460, 470 380 S 720 300, 860 400" fill="none" stroke="#f9d7e5" stroke-width="22" stroke-linecap="round" />
@@ -76,9 +76,9 @@ const burst = pts.join(' ');
             return (
               <a class="zl" href={`#${z.slug}`}>
                 <ellipse filter="url(#felt)" class="blob" cx={mx} cy={my} rx={rx} ry="62" fill="#d2f6a2" opacity="0.9" />
-                <circle cx={dotX} cy={my} r="11" fill="#e45454" />
+                <circle cx={dotX} cy={my} r="11" fill="#c43c3c" />
                 <text x={dotX} y={my} dy="5" text-anchor="middle" fill="#ffffff" style="font-family: var(--font); font-size: 13px; font-weight: 700">{z.num}</text>
-                <text x={dotX + 19} y={my} dy="5" fill="#e45454" style="font-family: var(--font); font-size: 15px; letter-spacing: .04em">{label}</text>
+                <text x={dotX + 19} y={my} dy="5" fill="#a82e2e" style="font-family: var(--font); font-size: 15px; letter-spacing: .04em">{label}</text>
               </a>
             );
           })}
@@ -92,7 +92,7 @@ const burst = pts.join(' ');
     <section class="zone wrap reveal" id={z.slug} data-zone={z.num}>
       <div class="zone-inner">
         <div class="zone-label" style={`background: ${i % 2 === 0 ? 'var(--grey)' : 'var(--cream)'}`}>
-          <Lettering text={z.name} height={80} maxWidth="360px" />
+          <h2 class="lettering-h" style="justify-content: flex-start"><Lettering text={z.name} height={80} maxWidth="360px" /></h2>
           <div class="row">
             <p class="big">{`ZONE\n0${z.num}`}</p>
             <p class="small">{z.blurb}</p>

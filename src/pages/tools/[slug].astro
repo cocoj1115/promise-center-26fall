@@ -34,7 +34,7 @@ const numbered = tool.steps.map((st) => {
   </nav>
 
   <section class="hero" style="padding-top: 56px">
-    <Lettering text={tool.name.replace(/[’,?]/g, (c) => (c === '’' ? "'" : ''))} height={titleHeight} label={tool.name} maxWidth="100%" />
+    <h1 class="lettering-h"><Lettering text={tool.name.replace(/[’,?]/g, (c) => (c === '’' ? "'" : ''))} height={titleHeight} label={tool.name} maxWidth="100%" /></h1>
     <p class="sub">Zone 0{zone.num} {zone.name} | {tool.time} | {sessionLabel(tool.session)}</p>
     <p class="lede" style="margin-top: 8px">{tool.intro}</p>
   </section>
