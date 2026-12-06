@@ -8,6 +8,7 @@ export const SLIDES = {
   4: '1JJpv8n3FtjRdUbFLMDYmU_oPpt1E9rjz-icngYOoOE4',
   5: '1c7HJEptjwSeTxCGF2kn7ePEq7AF3qFbKosJMj9Zm_wc',
   6: '1HMMEpyY5ccKn1iU5844299oHtVfL5llGFDJvp3yQMgg',
+  7: '1wpZFXc65ZIQaMl7UZLWgCbgdiWQ-fLphoeC6-NTuR_I',
 };
 
 export const ROUTINES = [
@@ -30,9 +31,10 @@ export const ZONES = [
 export const TOOLS = [
   // ---------- Zone 1: Listen ----------
   {
-    slug: 'common-ground-game', zone: 1, name: 'Common Ground Game', session: 1, time: '10–15 min', group: 'Whole group',
+    slug: 'common-ground-game', slide: { week: 1, page: 23, id: 'p7' }, zone: 1, name: 'Common Ground Game', session: 1, time: '10–15 min', group: 'Whole group',
     what: 'Kids take turns: “My name is __ and I __.” Anyone with a match calls “Connection!” The class aims for 10.',
-    intro: 'A first-day warm-up that gets kids talking to each other, not just to you. Every match or follow-up question earns the whole class a point.',
+    intro: 'A first-day warm-up that gets kids talking to each other.',
+    downloads: [{ label: 'Download the four-square sheet (PDF)', file: 'four-square-sheet.pdf' }],
     materials: ['A four-square sheet per kid', 'Pencils or markers', 'A visible counter or timer (we used classroomscreen.com)'],
     steps: [
       ['Warm up on paper', 'Each kid writes or draws in every box of a four-square sheet. Give them three minutes.'],
@@ -43,7 +45,7 @@ export const TOOLS = [
     note: { label: 'From our session · Session 1', text: 'Kids quickly found connections in food and sports. This was one of the most engaged moments of the first day.' },
   },
   {
-    slug: 'light-up-name-tag', zone: 1, name: 'Light-up name tag', session: 1, time: '25 min', group: 'Each kid',
+    slug: 'light-up-name-tag', slide: { week: 1, page: 25, id: 'h3198b31fa6dc772b_28_4' }, zone: 1, name: 'Light-up name tag', session: 1, time: '25 min', group: 'Each kid',
     what: 'Each kid lights an LED with a coin battery on their own name tag: making tech in minutes.',
     intro: 'Opens up what “technology” means. Kids make something they can hold and wear in one sitting, and learn the three parts of a circuit.',
     materials: ['Card stock and markers', 'One LED per kid', 'One coin cell battery per kid', 'Conductive tape or foil', 'Clear tape'],
@@ -56,7 +58,7 @@ export const TOOLS = [
     note: { label: 'What went awry · Session 1', text: 'We had not sorted the materials ahead of time, so setup ate into making time.', next: 'Pre-pack one small kit per kid before class.' },
   },
   {
-    slug: 'ask-listen-look-find', zone: 1, name: 'Ask, listen, look, find', session: 2, time: '15 min', group: 'Pairs',
+    slug: 'ask-listen-look-find', slide: { week: 2, page: 16, id: 'w2_s14_ask_listen' }, zone: 1, name: 'Ask, listen, look, find', session: 2, time: '15 min', group: 'Pairs',
     what: 'A four-step routine, four follow-up questions and an “I heard you say…” frame.',
     intro: 'Kids learn to understand a person before they suggest anything. The routine is ask, listen, look, find, and the rule is: no solutions yet.',
     materials: ['The four questions on a slide or card', 'Paper for notes'],
@@ -69,7 +71,7 @@ export const TOOLS = [
     note: { label: 'What went awry · Session 2', text: 'Kids needed an adult prompt for almost every step and rarely asked follow-up questions on their own.', next: 'Rehearse one question and one follow-up per pair before they try it for real.' },
   },
   {
-    slug: 'evidence-card', zone: 1, name: 'Evidence card', session: 2, time: '25 min', group: 'Teams of 3–4',
+    slug: 'evidence-card', slide: { week: 2, page: 23, id: 'w2_s18_detectives' }, zone: 1, name: 'Evidence card', session: 2, time: '25 min', group: 'Teams of 3–4',
     what: 'Teams investigate, then fill four boxes: we heard, we saw, we think, we still need to ask.',
     intro: 'Teams investigate a real place, then fill four boxes: what they heard, what they saw, what they think someone needs, and what they still need to ask. It keeps kids on evidence before anyone jumps to “let’s build a robot.”',
     evidenceCard: true,
@@ -87,7 +89,7 @@ export const TOOLS = [
 
   // ---------- Zone 2: Explore ----------
   {
-    slug: 'need-or-want', zone: 2, name: 'Need or want?', session: 3, time: '10 min', group: 'Whole group',
+    slug: 'need-or-want', slide: { week: 3, page: 8, id: 'survey_ideas' }, zone: 2, name: 'Need or want?', session: 3, time: '10 min', group: 'Whole group',
     what: 'Sort statements into needs and wants, then turn a want (“a robot guide”) into the need behind it.',
     intro: 'Kids love to suggest the coolest thing they can imagine. This sort helps them find the real need hiding underneath.',
     materials: ['Statement cards or a slide with the statements'],
@@ -100,7 +102,7 @@ export const TOOLS = [
     note: { label: 'What went awry · Session 3', text: 'Kids competed to answer first and argued about whose answer was right. Some raised hands before they had thought.', next: 'Use Think Time: ask, ten quiet seconds with hands down, tell a partner, then call on someone.' },
   },
   {
-    slug: 'one-problem-three-ideas', zone: 2, name: 'One problem, three ideas', session: 3, time: '10 min', group: 'Whole group',
+    slug: 'one-problem-three-ideas', slide: { week: 3, page: 12, id: 'pc3_compare_before' }, zone: 2, name: 'One problem, three ideas', session: 3, time: '10 min', group: 'Whole group',
     what: 'Compare a $5 reminder sign, a $30 timer light and a $600 robot for the same problem.',
     intro: 'Shows that more technology is not always a better answer. Kids weigh cost, time and difficulty against the same everyday problem.',
     materials: ['A slide or three cards with the ideas and their costs'],
@@ -112,7 +114,7 @@ export const TOOLS = [
     ],
   },
   {
-    slug: 'tech-playground', zone: 2, name: 'Tech playground', session: '3–4', time: '30–40 min', group: 'Pairs',
+    slug: 'tech-playground', slide: { week: 3, page: 13, id: 'survey_experience' }, zone: 2, name: 'Tech playground', session: '3–4', time: '30–40 min', group: 'Pairs',
     what: 'A QR treasure hunt, Quick, Draw!, AI for Oceans and Blockly Maze in driver–navigator pairs.',
     intro: 'Kids can only choose among tools they have actually used. Four short, free stations give them a feel for QR codes, AI and code.',
     materials: ['2 laptops and 2 iPads for about 5 kids', 'Printed QR clue cards', 'quickdraw.withgoogle.com', 'Code.org AI for Oceans', 'blockly.games/maze'],
@@ -126,7 +128,7 @@ export const TOOLS = [
     note: { label: 'What went awry · Session 3', text: 'Quick, Draw! kept misreading one boy’s drawings; he got upset and stopped. Others called the AI “stupid”.', next: 'Turn it into a question: what did the AI misunderstand? Did we explain it clearly, or did it read it wrong?' },
   },
   {
-    slug: 'toolbox-cards', zone: 2, name: 'Toolbox cards', session: 4, time: '15 min', group: 'Teams',
+    slug: 'toolbox-cards', slide: { week: 4, page: 12, id: 'h44dd4398d5987e0a_0_46' }, zone: 2, name: 'Toolbox cards', session: 4, time: '15 min', group: 'Teams',
     what: 'One card per technology: what it can do, what it can’t, how hard and how costly.',
     intro: 'A simple card for each tool kids have tried, so they can compare and rank them before choosing what to build.',
     materials: ['One printed card per technology: circuit, QR code, code with a robot, AI system'],
@@ -141,7 +143,7 @@ export const TOOLS = [
 
   // ---------- Zone 3: Ideate ----------
   {
-    slug: 'stuck-kid-case-cards', zone: 3, name: 'Stuck-kid case cards', session: 4, time: '10 min', group: 'Whole group',
+    slug: 'stuck-kid-case-cards', slide: { week: 4, page: 16, id: 's4_reasons' }, zone: 3, name: 'Stuck-kid case cards', session: 4, time: '10 min', group: 'Whole group',
     what: 'Five kids stuck on homework for different reasons. Groups sort out why each one is stuck.',
     intro: 'Narrows a big need (“kids need help with math”) down to one cause the group can actually design for.',
     materials: ['Five case cards or a slide'],
@@ -153,7 +155,7 @@ export const TOOLS = [
     ],
   },
   {
-    slug: 'sams-storyboard', zone: 3, name: 'Sam’s storyboard', session: '4–5', time: '15 min', group: 'Each kid',
+    slug: 'sams-storyboard', slide: { week: 4, page: 19, id: 's4_story' }, zone: 3, name: 'Sam’s storyboard', session: '4–5', time: '15 min', group: 'Each kid',
     what: 'Kids draw the missing frame: what could help Sam remember 7 × 8 when every adult is busy?',
     intro: 'Drawing is easier than writing, and a story keeps the problem concrete. Every kid gets a voice, whatever their reading level.',
     materials: ['A printed storyboard with the third frame blank', 'Pencils'],
@@ -166,7 +168,7 @@ export const TOOLS = [
     note: { label: 'From our session · Session 5', text: 'Ideas went everywhere: use an iPad, train an AI, search Google, or just teach Sam directly. Kids brought up budget and resources themselves when we asked which ideas we could actually build.' },
   },
   {
-    slug: 'budget-and-time-check', zone: 3, name: 'Budget and time check', session: 5, time: '10 min', group: 'Whole group',
+    slug: 'budget-and-time-check', slide: { week: 4, page: 21, id: 'h44dd4398d5987e0a_0_78' }, zone: 3, name: 'Budget and time check', session: 5, time: '10 min', group: 'Whole group',
     what: 'Hold every idea up to the real limits: about $50, three hours and the materials on hand.',
     intro: 'Kids suggest what they already know. This step widens the options with one buildable idea they have not seen, and still leaves the real choices to them.',
     materials: ['A slide with the limits and four options'],
@@ -180,7 +182,7 @@ export const TOOLS = [
 
   // ---------- Zone 4: Prototype ----------
   {
-    slug: 'paper-match-cards', zone: 4, name: 'Paper match cards', session: 5, time: '15 min', group: 'Two teams',
+    slug: 'paper-match-cards', slide: { week: 5, page: 13, id: 's5_teams' }, zone: 4, name: 'Paper match cards', session: 5, time: '15 min', group: 'Two teams',
     what: 'Sort, match and explain question–answer pairs on paper before any wiring.',
     intro: 'The cheapest prototype: kids test their math content on paper so mistakes cost minutes, not materials.',
     materials: ['Four printed card pairs per team', 'An anchor chart for each math topic'],
@@ -193,7 +195,7 @@ export const TOOLS = [
     note: { label: 'What went awry · Session 5', text: 'One team copied the example and finished very fast. In the other, one boy wanted his own design, which took a lot of time and attention.', next: 'Let kids go their own way, with a time limit and a short checklist of what the board needs.' },
   },
   {
-    slug: 'tell-the-ai-prompts', zone: 4, name: 'Tell-the-AI prompts', session: '5–6', time: '15 min', group: 'Teams',
+    slug: 'tell-the-ai-prompts', slide: { week: 5, page: 21, id: 's5_ai' }, zone: 4, name: 'Tell-the-AI prompts', session: '5–6', time: '15 min', group: 'Teams',
     what: 'Sentence frames for describing a board to an AI tool, then checking one match and one mismatch.',
     intro: 'Kids turn their paper board into a playable digital version by telling an AI coding tool what they want, then checking whether it did it right.',
     materials: ['A laptop with an AI coding tool', 'Photos of the front and back of the paper board', 'A backup board in case the AI is slow'],
@@ -206,7 +208,7 @@ export const TOOLS = [
     note: { label: 'From our session · Session 6', text: 'The AI flagged a mismatch in one board’s math. Talking it through, we found the boy who wrote it had never learned the distributive property, so we worked through examples together and the team fixed the board.' },
   },
   {
-    slug: 'circuit-map', zone: 4, name: 'Circuit map', session: 6, time: '20 min', group: 'Teams',
+    slug: 'circuit-map', slide: { week: 6, page: 8, id: 's6_phet' }, zone: 4, name: 'Circuit map', session: 6, time: '20 min', group: 'Teams',
     what: 'A drawing of the back of the board: which contacts connect to each LED.',
     intro: 'Before any wiring, kids plan every connection on paper. A matching pair closes the loop; a mismatch leaves a gap.',
     materials: ['Paper and colored pencils', 'PhET Circuit Construction Kit (free, in a browser)'],
@@ -220,7 +222,7 @@ export const TOOLS = [
 
   // ---------- Zone 5: Build ----------
   {
-    slug: 'light-up-quiz-board', zone: 5, name: 'Light-up quiz board', session: 6, time: '2–3 sessions', group: 'Teams',
+    slug: 'light-up-quiz-board', slide: { week: 6, page: 5, id: 'mit_page_5' }, zone: 5, name: 'Light-up quiz board', session: 6, time: '2–3 sessions', group: 'Teams',
     what: 'Six steps from sketch to working board. Adapted from the MIT Edgerton Center K-12 Maker Lab.',
     intro: 'Kids build a board where touching a question and its correct answer lights an LED. No soldering. Adapted from the MIT Edgerton Center K-12 Maker Lab’s LED quiz board project.',
     materials: ['Thick cardboard or foam board', 'Paper fasteners', 'LEDs', '3V coin cell batteries', 'Stranded wire, red and black', 'Wire nuts', 'Paper clips and craft sticks', 'Clear tape', 'A push pin'],
@@ -238,7 +240,7 @@ export const TOOLS = [
 
   // ---------- Zone 6: Test + Improve ----------
   {
-    slug: 'swap-test', zone: 6, name: 'Swap test', session: 'Planned', time: '20 min', group: 'Two teams',
+    slug: 'swap-test', slide: { week: 6, page: 14, id: 's6_test' }, zone: 6, name: 'Swap test', session: 'Planned', time: '20 min', group: 'Two teams',
     what: 'Teams play each other’s boards and explain each match. Designers pick one thing to change.',
     intro: 'Someone else using your work shows what you missed. Explaining to a peer shows what you understood.',
     materials: ['Each team’s board', 'The “Save what you found” sheet'],
@@ -250,7 +252,7 @@ export const TOOLS = [
     ],
   },
   {
-    slug: 'save-what-you-found', zone: 6, name: 'Save what you found', session: 'Planned', time: '5 min', group: 'Teams',
+    slug: 'save-what-you-found', slide: { week: 5, page: 23, id: 's5_capture' }, zone: 6, name: 'Save what you found', session: 'Planned', time: '5 min', group: 'Teams',
     what: 'The pair we tested, what the tester did, what we’ll keep or change.',
     intro: 'A short sheet so the swap test turns into a real change, not just a fun round.',
     materials: ['One printed sheet per team'],
@@ -263,7 +265,7 @@ export const TOOLS = [
 
   // ---------- Zone 7: Share ----------
   {
-    slug: 'showcase-roles', zone: 7, name: 'Showcase roles', session: 'Planned', time: '45 min', group: 'Whole group',
+    slug: 'showcase-roles', slide: { week: 7, page: 26, id: 's7_story' }, zone: 7, name: 'Showcase roles', session: 'Planned', time: '45 min', group: 'Whole group',
     what: 'Every kid gets a job at the family showcase: explain, demo or show the drawings.',
     intro: 'A real audience gives the work a reason to be finished.',
     materials: ['The finished boards', 'A printed QR code linking to each team’s work'],
