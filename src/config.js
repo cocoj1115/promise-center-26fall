@@ -10,6 +10,6 @@ export const SHOW_SLIDE_LINKS = true;
 export const GISCUS = {
   repo: 'cocoj1115/promise-center-26fall',
   repoId: 'R_kgDOV39y_w',
-  category: 'Comments',
+  category: 'Announcements',
   categoryId: '',
 };

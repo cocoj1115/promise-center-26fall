@@ -23,9 +23,9 @@ Site switches live in **`src/config.js`**:
 
 1. **Turn on GitHub Pages.** Repo Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 2. **Turn on comments.**
-   1. Repo Settings → General → Features → tick **Discussions**. Create a Discussion category called `Comments` (type: Announcement).
+   1. Repo Settings → General → Features → tick **Discussions**. Use the built-in `Announcements` category (only maintainers and giscus can start threads there).
    2. Install the giscus app on this repo: https://github.com/apps/giscus
-   3. Go to https://giscus.app, enter `cocoj1115/promise-center-26fall`, pick the `Comments` category, and copy `data-repo-id` and `data-category-id` into `GISCUS.repoId` and `GISCUS.categoryId` in `src/config.js`.
+   3. Go to https://giscus.app, enter `cocoj1115/promise-center-26fall`, pick the `Announcements` category, and copy `data-repo-id` and `data-category-id` into `GISCUS.repoId` and `GISCUS.categoryId` in `src/config.js`.
 
 ## Design
 
