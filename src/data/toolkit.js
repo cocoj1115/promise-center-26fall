@@ -119,7 +119,7 @@ export const TOOLS = [
   },
   {
     slug: 'tech-playground', slide: { week: 3, page: 13, id: 'survey_experience' }, zone: 2, name: 'Tech playground', session: '3–4', time: '30–40 min', group: 'Pairs',
-    what: 'Kids try QR codes, AI and code at four short stations. This activity builds a basic awareness of the technology options available to them. After each station, kids talk about how that tool could help with the cleanup problem.',
+    what: 'Kids try QR codes, AI and code at four short stations. This activity builds a basic awareness of the technology options available to them. After each station, kids talk about how that tool could help with the cleanup problem from One problem, three ideas.',
     intro: 'Kids can only choose among tools they have actually used. Four short, free stations give them a feel for QR codes, AI and code.',
     why: [
       ['Show kids their options', 'Most kids know phones and video games. The stations show them three more kinds of technology they can build with: QR codes, AI and code.'],
@@ -246,7 +246,7 @@ export const TOOLS = [
 
   // ---------- Zone 5: Build ----------
   {
-    slug: 'light-up-quiz-board', slide: { week: 6, page: 5, id: 'mit_page_5' }, zone: 5, name: 'Light-up quiz board', session: 6, time: '2–3 sessions', group: 'Teams',
+    slug: 'light-up-quiz-board', slide: { week: 6, page: 5, id: 'mit_page_5' }, zone: 5, name: 'Light-up quiz board', session: '6–7', time: '2–3 sessions', group: 'Teams',
     what: 'Six steps from sketch to working board. Adapted from the MIT Edgerton Center K-12 Maker Lab.',
     intro: 'Kids build a board where touching a question and its correct answer lights an LED. No soldering. Adapted from the MIT Edgerton Center K-12 Maker Lab’s LED quiz board project.',
     materials: ['Thick cardboard or foam board', 'Paper fasteners', 'LEDs', '3V coin cell batteries', 'Stranded wire, red and black', 'Wire nuts', 'Paper clips and craft sticks', 'Clear tape', 'A push pin'],
@@ -259,12 +259,12 @@ export const TOOLS = [
       ['Make the styluses', 'Loop a wire through a paper clip, tape it to a craft stick, and tape the other ends to the battery.'],
     ],
     credit: { text: 'MIT Edgerton Center K-12 Maker Lab: LED Quiz Boards', url: 'https://k12maker.mit.edu/project/led-quiz-boards' },
-    note: { label: 'What went awry', text: 'One group split into individual designs, and pickup interruptions cut building time. One child mostly watched the tutorial video and left early.', next: 'Prepare boards with layouts and contact points ready, build alongside the kids, and give each child a specific job: trace a path, attach a wire, or test a pair.' },
+    note: { label: 'What went awry', text: 'In the first build session, one group split into individual designs and some kids drew the wires on the front. In the second, we printed the questions ahead of time, and kids happily cut, ordered and glued them, then poked holes and placed the LEDs. But wiring was far slower than we planned: stripping wire and twisting wire nuts was hard even for us, and each board ended with about one of four pairs wired.', next: 'Do the hard hand work before class: put a red and a black wire on each LED. Kids decide where each LED goes, wrap red around the question fastener and black around the answer, and test each pair with the stylus right away.' },
   },
 
   // ---------- Zone 6: Test + Improve ----------
   {
-    slug: 'swap-test', slide: { week: 6, page: 14, id: 's6_test' }, zone: 6, name: 'Swap test', session: 'Planned', time: '20 min', group: 'Two teams',
+    slug: 'swap-test', slide: { week: 6, page: 14, id: 's6_test' }, zone: 6, name: 'Swap test', session: 'Planned for the showcase', time: '20 min', group: 'Two teams',
     what: 'Teams play each other’s boards and explain each match. Designers pick one thing to change.',
     intro: 'Someone else using your work shows what you missed. Explaining to a peer shows what you understood.',
     materials: ['Each team’s board', 'The “Save what you found” sheet'],
@@ -274,9 +274,10 @@ export const TOOLS = [
       ['Trace the back', 'Designers flip the board and trace where the path connects or stops.'],
       ['Change one thing', 'Keep or change one thing, then test again.'],
     ],
+    note: { label: 'Not done yet', text: 'We planned this from Session 5 on, and it kept getting pushed back because building took longer than expected. No one outside a team has tested a board yet. At the showcase, families will play the boards while one adult writes down where people get stuck and what they say.' },
   },
   {
-    slug: 'save-what-you-found', slide: { week: 5, page: 23, id: 's5_capture' }, zone: 6, name: 'Save what you found', session: 'Planned', time: '5 min', group: 'Teams',
+    slug: 'save-what-you-found', slide: { week: 5, page: 23, id: 's5_capture' }, zone: 6, name: 'Save what you found', session: 'Planned for the showcase', time: '5 min', group: 'Teams',
     what: 'The pair we tested, what the tester did, what we’ll keep or change.',
     intro: 'A short sheet so the swap test turns into a real change, not just a fun round.',
     materials: ['One printed sheet per team'],
@@ -289,14 +290,15 @@ export const TOOLS = [
 
   // ---------- Zone 7: Share ----------
   {
-    slug: 'showcase-roles', slide: { week: 7, page: 26, id: 's7_story' }, zone: 7, name: 'Showcase roles', session: 'Planned', time: '45 min', group: 'Whole group',
-    what: 'Every kid gets a job at the family showcase: explain, demo or show the drawings.',
+    slug: 'showcase-roles', slide: { week: 7, page: 26, id: 's7_story' }, zone: 7, name: 'Showcase roles', session: 'Planned for the showcase', time: '45 min', group: 'Whole group',
+    what: 'Every kid owns one pair on the board and explains why it lights up, or why it doesn’t.',
     intro: 'A real audience gives the work a reason to be finished.',
     materials: ['The finished boards', 'A printed QR code linking to each team’s work'],
     steps: [
-      ['Give every kid a role', 'Explain, demo, or show the drawings.'],
-      ['Rehearse one sentence', 'Each kid says in their own words who the board is for and how it works.'],
-      ['Let families play', 'Families try the boards while kids explain.'],
+      ['Give every kid one pair', 'Each kid is in charge of one question–answer pair. A kid who can’t explain the math yet gets a different job, such as showing how the circuit works.'],
+      ['Rehearse one sentence', 'Each kid practices saying why their two cards go together.'],
+      ['Let families play', 'A parent touches the right pair, then a wrong one. The kid explains why the light did or didn’t turn on.'],
+      ['Watch and write down', 'One adult notes where families get stuck and what they say. This is the board’s first real test.'],
       ['Send it home', 'A printed QR code links to the team’s work so kids can show it again.'],
     ],
   },
