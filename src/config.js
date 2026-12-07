@@ -1,6 +1,6 @@
 // Site-wide switches. Edit these, commit, and the site redeploys.
 
-// Slide links stay hidden until every deck has been checked for kids' names and photos
+// Slide links stay hidden until every deck has been checked for students' names and photos
 // and its sharing is set to "Anyone with the link can view". Then set this to true.
 export const SHOW_SLIDE_LINKS = true;
 

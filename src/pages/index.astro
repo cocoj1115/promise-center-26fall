@@ -14,14 +14,14 @@ const stacks = [
     ['name-tag-3.jpg', 'The same card closed, with a red light glowing through the paper above a handwritten name'],
   ] },
   { title: 'Ask people what they need', zone: 'listen', zoneLabel: 'Zone 1 · Listen', drop: 44, photos: [
-    ['interview-1.jpg', 'Two kids interview a staff member at her desk, one holding the question sheet and thinking'],
-    ['interview-2.jpg', 'A staff member answers while one kid holds the question sheet and another points to ask more'],
-    ['interview-3.jpg', 'A kid reads a question from the sheet to a staff member, who listens'],
-    ['interview-4.jpg', 'Two kids stand on either side of a seated staff member and ask him questions'],
-    ['interview-5.jpg', 'Three kids with their question sheet, on the way to the next interview', 'center 20%'],
+    ['interview-1.jpg', 'Two students interview a staff member at her desk, one holding the question sheet and thinking'],
+    ['interview-2.jpg', 'A staff member answers while one student holds the question sheet and another points to ask more'],
+    ['interview-3.jpg', 'A student reads a question from the sheet to a staff member, who listens'],
+    ['interview-4.jpg', 'Two students stand on either side of a seated staff member and ask him questions'],
+    ['interview-5.jpg', 'Three students with their question sheet, on the way to the next interview', 'center 20%'],
   ] },
   { title: 'Try the idea on paper first', zone: 'prototype', zoneLabel: 'Zone 4 · Prototype', drop: 8, photos: [
-    ['paper-1.jpg', 'Three kids around a table drawing their board on a big sheet of paper, one of them laughing'],
+    ['paper-1.jpg', 'Three students around a table drawing their board on a big sheet of paper, one of them laughing'],
     ['paper-2.jpg', 'A team at a round table arranging question and answer cards on paper'],
     ['paper-3.jpg', 'A hand-drawn board with math questions on the left and answers on the right'],
     ['paper-4.jpg', 'Hands with pencils over a paper board with a card that says find the area'],
@@ -49,10 +49,10 @@ const burst = pts.join(' ');
       <h1 class="lettering-h"><Lettering text="Light it up" height={130} maxWidth="100%" /></h1>
       <img class="hide-sm" src={ill('bee.png')} alt="" width="400" height="308" style="width: 130px; height: auto; flex: none; align-self: flex-start" />
     </div>
-    <p class="hero-statement">A <strong>seven-week project-based learning program</strong> where kids ages 8 to 13 learn <strong>human-centered technology design</strong>.</p>
+    <p class="hero-statement">A <strong>seven-week project-based learning program</strong> where children ages 8 to 13 learn <strong>human-centered technology design</strong>.</p>
   </section>
 
-  <section class="grid-panel" aria-label="Kids’ work" style="padding: 64px 0; position: relative">
+  <section class="grid-panel" aria-label="Students’ work" style="padding: 64px 0; position: relative">
     <div class="wrap piles">
       {stacks.map((st, n) => (
         <figure class="pile" style={`--drop: ${st.drop}px`}>
@@ -82,7 +82,7 @@ const burst = pts.join(' ');
 
   <section style="padding: 80px 24px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; position: relative">
     <h2 class="lettering-h"><Lettering text="7 Zones" height={70} label="Seven zones" /></h2>
-    <p class="lede">The program follows seven zones, and each zone has hands-on activities you can run with your kids. Pick a zone and try it out!</p>
+    <p class="lede">The program follows seven zones, and each zone has hands-on activities you can run with your students. Pick a zone and try it out!</p>
   </section>
 
   <section class="wrap" aria-labelledby="map-title" style="padding-bottom: 72px">
@@ -150,7 +150,7 @@ const burst = pts.join(' ');
     </section>
   ))}
 
-  <section aria-label="A kid’s words" style="padding: 32px 24px 96px; position: relative">
+  <section aria-label="A student’s words" style="padding: 32px 24px 96px; position: relative">
     <div class="burst">
       <svg viewBox="0 0 640 492" aria-hidden="true">
         <defs>

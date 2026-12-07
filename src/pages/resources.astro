@@ -10,15 +10,15 @@ const picks = (s) => RESOURCES.filter((x) => x.s === s && x.img);
 const rest = (s) => RESOURCES.filter((x) => x.s === s && !x.img);
 const find = (n) => RESOURCES.find((x) => x.n === n);
 const first = [find('Scratch'), find('Quick, Draw!'), find('LED quiz board')];
-const firstWhy = ['If a kid has never coded', 'If you have ten minutes', 'If you want to build with your hands'];
+const firstWhy = ['If a student has never coded', 'If you have ten minutes', 'If you want to build with your hands'];
 const tone = ['white', 'grid', 'cream', 'white', 'grid', 'cream', 'white'];
 const attrs = (x) => ({ 'data-s': x.s, 'data-a': x.a, 'data-cost': x.cost, 'data-cmu': x.cmu ? '1' : '0' });
 const meta = (x) => [COSTS[x.cost], AGES[x.a], KINDS[x.kind]];
 ---
-<Base title="Resources" current="resources" description="Free and low-cost ways for kids ages 8 to 13 to explore coding, robotics, AI, circuits and design, from Carnegie Mellon, MIT, Harvard and places in Pittsburgh.">
+<Base title="Resources" current="resources" description="Free and low-cost ways for children ages 8 to 13 to explore coding, robotics, AI, circuits and design, from Carnegie Mellon, MIT, Harvard and places in Pittsburgh.">
   <section class="hero rs-hero">
     <h1 class="lettering-h"><Lettering text="Resources" height={110} /></h1>
-    <p class="lede">Want kids to try more technology? We collected {RESOURCES.length} games, courses, build projects, kits and places to visit. Most are free.</p>
+    <p class="lede">Want students to try more technology? We collected {RESOURCES.length} games, courses, build projects, kits and places to visit. Most are free.</p>
   </section>
 
   <section class="grid-panel rs-first" aria-labelledby="first-h">
@@ -106,7 +106,7 @@ const meta = (x) => [COSTS[x.cost], AGES[x.a], KINDS[x.kind]];
 
   <section class="rs-end">
     <p class="rs-say">Found something to try?</p>
-    <a class="btn btn-solid" href={`${base}playbook/`}>See how to run it with kids</a>
+    <a class="btn btn-solid" href={`${base}playbook/`}>See how to run it with students</a>
     <p class="rs-note">We checked every link in December 2026. Prices and programs change, so look at the site before you plan around one. Screenshots belong to each site.</p>
   </section>
 </Base>
