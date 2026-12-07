@@ -6,10 +6,10 @@ const base = import.meta.env.BASE_URL;
 const ill = (f) => `${base}illustrations/${f}`;
 
 const photos = [
-  ['Photo: a light-up name tag', 'Session 1', -2],
-  ['Photo: a team’s evidence card', 'Session 2', 1.5],
-  ['Photo: Sam’s storyboard frames', 'Session 5', -1],
-  ['Photo: a quiz board, front and back', 'Session 6', 2],
+  ['A light-up name tag: the LED sits at the dancer’s toe', 'Session 1', -2, 'name-tag.jpg'],
+  ['The team evidence card: we heard, we saw, we think, we still need to ask', 'Session 2', 1.5, 'evidence-card.jpg'],
+  ['Sam’s storyboard: kids draw the missing third frame', 'Session 5', -1, 'storyboard.jpg'],
+  ['A kids’ light-up quiz board on multiplication properties, tested with the stylus', 'Sessions 6–7', 2, 'quiz-board.jpg'],
 ];
 
 const spikes = 26, pts = [];
@@ -32,9 +32,9 @@ const burst = pts.join(' ');
 
   <section class="grid-panel" aria-label="Kids’ work" style="padding: 64px 0; position: relative">
     <div class="wrap photos">
-      {photos.map(([label, caption, rot]) => (
+      {photos.map(([label, caption, rot, file]) => (
         <figure class="photo felt" style={`transform: rotate(${rot}deg)`}>
-          <div class="ph">{label}</div>
+          <img class="ph ph-img" src={`${base}home/${file}`} alt={label} loading="lazy" />
           <figcaption>{caption}</figcaption>
         </figure>
       ))}
