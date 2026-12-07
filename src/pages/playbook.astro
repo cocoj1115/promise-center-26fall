@@ -1,0 +1,298 @@
+---
+import Base from '../layouts/Base.astro';
+import Lettering from '../components/Lettering.astro';
+import '../styles/playbook.css';
+const base = import.meta.env.BASE_URL;
+const tool = (slug) => `${base}tools/${slug}/`;
+const home = (f) => `${base}home/${f}`;
+const ill = (f) => `${base}illustrations/${f}`;
+
+const sections = [
+  ['different', 'What is PBL'],
+  ['principles', 'Our principles'],
+  ['where', 'Where to try it'],
+  ['find', 'Start your own'],
+];
+
+// 1. What project-based learning is, then how it sits next to direct teaching. No winner.
+const features = [
+  ['A real question', 'The work starts from a problem or a question that matters to someone, like “why do kids here get stuck on math at homework time?”'],
+  ['Kids decide', 'Kids make real choices along the way: what to ask, which idea to build, how it should look.'],
+  ['Something gets made', 'The project ends in a thing or an event that other people use or see.'],
+  ['Several sessions', 'One project runs for weeks, so each session picks up where the last one stopped.'],
+  ['Test and change', 'Kids try their work, see what happens, and change it. That loop is part of the plan.'],
+  ['The adult plans and coaches', 'The adult chooses the learning goal, prepares the materials, teaches what kids need at the moment they need it, and asks questions.'],
+];
+const compare = [
+  ['Starting point', 'A skill or topic to learn', 'A problem or question to work on'],
+  ['What kids mostly do', 'Watch a model, practice, check their answers', 'Ask, decide, build and test'],
+  ['What the adult mostly does', 'Explains, shows how, and guides practice', 'Plans the path, offers choices, and coaches'],
+  ['Time', 'One skill can fit in one lesson', 'One project runs over several sessions'],
+  ['What you look for', 'Kids can do the skill on their own', 'Kids can explain their choices, and the thing works'],
+  ['A good fit when', 'Kids need a new skill, taught clearly and quickly', 'Kids are ready to use several skills together on something real'],
+];
+
+// 2a. Designing the project, told through our fall at Promise Center.
+const design = [
+  {
+    title: 'Pick what kids should learn first, then the project',
+    story: 'Our kids built light-up quiz boards. The goal behind the board was simple: explain why two math cards match, and why a closed loop lights the LED.',
+    tip: 'A clear goal tells you what to keep and what to do for the kids. We put the wires on the LEDs ahead of time, so kids spent their minutes on plus, minus and the math.',
+    img: 'board-2.jpg', alt: 'A stylus touches a matching pair on the quiz board and an LED lights up',
+  },
+  {
+    title: 'Find a real problem by asking real people',
+    story: 'Kids became detectives. They interviewed the staff of their own center, wrote down what they heard and saw, and found a real need: kids here get stuck on math at homework time, when every adult is busy.',
+    tip: 'Rehearse one question and one follow-up with each pair before they go. A real person on the other side makes kids listen.',
+    link: ['ask-listen-look-find', 'Ask, listen, look, find'],
+    img: 'interview-1.jpg', alt: 'Two kids interview a staff member at her desk, one holding the question sheet and thinking',
+  },
+  {
+    title: 'Let kids try the tools before they choose one',
+    story: 'Before choosing what to build, kids played with QR codes, AI and code at four short stations, then ranked each tool by how hard and how costly it is. A 13-year-old argued that a QR code is not really cheap. He was right.',
+    tip: 'Kids can only choose among things they have used. Fifteen minutes of hands-on time beats any explanation.',
+    link: ['tech-playground', 'Tech playground'],
+  },
+  {
+    title: 'Narrow a big need down to one cause',
+    story: '“Kids need help with math” is too big to design for. We met Sam, who learned 7 × 8 once and forgot it. Every kid drew what could help Sam, and every kid had an idea.',
+    tip: 'Give the problem a name and a face. Drawing is easier than writing, so every kid gets a voice.',
+    link: ['sams-storyboard', 'Sam’s storyboard'],
+    img: 'storyboard.jpg', alt: 'Sam’s storyboard with the third frame left blank for kids to draw',
+  },
+  {
+    title: 'Widen the options, then let kids decide',
+    story: 'Kids suggest what they already know: an iPad, a robot, Google. We showed one more idea they had not seen and could really build, a board that lights up when you match a question to its answer. Then the choices were theirs: which math, which layout, which colors.',
+    tip: 'Bring one buildable idea. Leave the real decisions inside it to the kids.',
+    link: ['budget-and-time-check', 'Budget and time check'],
+  },
+  {
+    title: 'Go from cheap to real: paper, screen, cardboard',
+    story: 'Kids tested their matches on paper first, then described the board to an AI tool and played it on a screen, and only then picked up wire. When the AI flagged a pair that did not match, it opened a real math conversation.',
+    tip: 'Every cheap round catches a mistake before it costs materials. Paper costs minutes.',
+    link: ['paper-match-cards', 'Paper match cards'],
+    img: 'paper-1.jpg', alt: 'Three kids around a table drawing their board on a big sheet of paper',
+  },
+  {
+    title: 'Give the work a real audience',
+    story: 'The project ends with a family showcase. Each kid owns one pair on the board and explains to a parent why it lights up, or why it doesn’t.',
+    tip: 'A real audience gives kids a reason to finish, and a reason to understand what they built.',
+    link: ['showcase-roles', 'Showcase roles'],
+    img: 'board-1.jpg', alt: 'The finished quiz board: questions on the left, answers on the right',
+  },
+];
+
+// 2b. Running each session.
+const sessions = [
+  ['Make every session stand on its own', 'After-school attendance changes every week. Open with a three-minute project map: what problem we are solving, and where we are today. A kid who is new this week can still join in.'],
+  ['Show last week, don’t ask “remember?”', 'Put up one photo from last time, say one sentence about it, and ask one easy question. Kids fill in the rest.'],
+  ['Put the important part first', 'Families pick kids up at different times. Do the demo and the core activity early, and plan an ending that still works with three kids left.'],
+  ['Use Think Time', 'Ask a question, give ten quiet seconds with hands down, let kids tell a partner, then call on someone. More kids answer, and the answers get better.'],
+  ['Give every kid a job', 'Two kids, one device: one reads and directs, one drives, then they swap. In a build, one holds the board, one pushes the pin, one tests the pair.'],
+  ['Ask “how do you know?”', 'A fast answer is not always understanding. Have a kid explain a match to a partner while you listen in.'],
+  ['Reward right away', 'We played Teachers vs. Students. Kids earn a point for waiting through Think Time or saying “because”. Points today work better than prizes next week.'],
+  ['Do the fiddly parts yourself', 'Pre-pack one kit per kid. Strip the wires before class. Try every tool with your own hands first. Kids’ time goes to the thinking parts.'],
+];
+
+// 3. Two settings.
+const settings = [
+  {
+    name: 'After-school program', color: 'lime', art: 'elephant-grey.png',
+    points: ['A group gives kids partners, an audience and teammates to test with.', 'Staff and the building are right there: real people to interview and real problems to solve.', 'Plan for mixed ages and for kids who come some weeks and not others.'],
+  },
+  {
+    name: 'At home', color: 'pink', art: 'cat.png',
+    points: ['One child means you can follow their interests closely and go at their pace.', 'Family members are the people to interview: what is one small thing you do again and again?', 'Skip the group routines. Keep the cycle: ask, try, sketch, build, test, show.'],
+  },
+];
+const adjust = [
+  ['Ages are far apart (ours were 8 to 13)', 'Older kids explain and check. Younger kids draw and operate.'],
+  ['Reading levels differ', 'Let kids say it, point to it or draw it. Pair a reader with a builder.'],
+  ['New kids show up each week', 'Open with the project map. Ask a returning kid to explain it.'],
+  ['You only have 30 to 40 minutes', 'Keep one core step and a short wrap-up. Move the rest to next time.'],
+  ['The group is big (8 or more)', 'Use Think Time and points, and rotate devices by a list.'],
+  ['The group is small (3 or 4)', 'Just take turns. Everyone speaks every round.'],
+  ['No computers or wifi', 'Use the paper versions: trace the circuit with a finger and match cards by hand.'],
+  ['The budget is small', 'Start with what you have. Buy materials only after the idea is chosen.'],
+  ['You are the only adult', 'Run one activity for the whole group. Skip the stations.'],
+];
+
+// 4. Finding a project.
+const checklist = [
+  'Does it connect to a real need kids heard or saw?',
+  'Can kids get a first playable version in one or two sessions?',
+  'Does it give instant feedback, like a light that turns on?',
+  'Are the materials cheap, and can an adult handle the risky parts?',
+  'Where do kids get to make real decisions?',
+  'Can it grow, like new question cards on the same board?',
+];
+const prompt = `I am planning a hands-on project for kids.
+- Kids: [how many], ages [x to y], reading levels [mixed / similar]
+- Time: [number] sessions of [minutes] each
+- Budget: about $[amount]. We already have: [materials, devices]
+- A real need we heard: [who needs what, in their words]
+- What I want kids to learn: [one or two things]
+
+Before you suggest anything, ask me up to five questions.
+Then give me three project ideas. For each one tell me the cost,
+the time, what kids decide for themselves, and what could go wrong.`;
+---
+<Base title="Playbook" current="playbook" description="How to design and run a project-based learning program for kids: what it is, the principles we used at Promise Center, and how to find your own project.">
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <symbol id="pb-star" viewBox="0 0 40 40"><path filter="url(#felt)" d="M20 4 L24 16 L36 17 L26 24 L30 36 L20 28 L10 36 L14 24 L4 17 L16 16 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" /></symbol>
+      <symbol id="pb-arrow" viewBox="0 0 64 24"><path filter="url(#felt)" d="M3 13 C 18 6, 36 18, 58 11 M58 11 l-10 -7 M58 11 l-11 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="pb-box" viewBox="0 0 40 40"><path filter="url(#felt)" d="M6 7 L33 6 L34 33 L7 34 Z" fill="#fff" stroke="#337657" stroke-width="3" stroke-linejoin="round" /><path filter="url(#felt)" d="M11 20 L18 28 L37 4" fill="none" stroke="#c43c3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="pb-squiggle" viewBox="0 0 200 14" preserveAspectRatio="none"><path filter="url(#felt)" d="M3 8 C 30 2, 50 13, 80 7 S 140 3, 197 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></symbol>
+    </defs>
+  </svg>
+
+  <section class="hero pb-hero">
+    <h1 class="lettering-h"><Lettering text="Playbook" height={110} /></h1>
+    <p class="lede">How we designed this program, and how you can run one of your own, in an after-school room or at your kitchen table.</p>
+    <ol class="pb-toc" aria-label="On this page">
+      {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+    </ol>
+  </section>
+
+  <section class="wrap pb-sec" id="different" aria-labelledby="different-h">
+    <h2 class="lettering-h" id="different-h"><Lettering text="What is PBL" height={64} label="What is project-based learning" /></h2>
+    <p class="pb-intro">In project-based learning (PBL), kids learn by working on one real problem over several sessions and making something that a real person will use. These are its main features.</p>
+    <dl class="pb-features">
+      {features.map(([k, d]) => (
+        <div>
+          <dt>{k}</dt>
+          <dd>{d}</dd>
+        </div>
+      ))}
+    </dl>
+
+    <h3 class="pb-sub"><span>Next to a direct lesson</span></h3>
+    <p class="pb-intro">A direct lesson and a project do different jobs. Most kids need both, and we used both: we taught how a circuit closes directly, and the project gave kids a reason to use it.</p>
+    <div class="pb-compare" role="table" aria-label="A direct lesson and project-based learning side by side">
+      <div class="pb-row pb-head" role="row">
+        <span role="columnheader"></span>
+        <span role="columnheader">A direct lesson</span>
+        <span role="columnheader">Project-based learning</span>
+      </div>
+      {compare.map(([k, a, b]) => (
+        <div class="pb-row" role="row">
+          <span class="k" role="rowheader">{k}</span>
+          <span role="cell" data-label="A direct lesson">{a}</span>
+          <span role="cell" data-label="Project-based learning">{b}</span>
+        </div>
+      ))}
+    </div>
+    <p class="pb-foot">Want the full framework? See <a href="https://www.pblworks.org/what-is-pbl/gold-standard-project-design" target="_blank" rel="noopener">Gold Standard PBL by PBLWorks ↗</a>.</p>
+  </section>
+
+  <p class="pb-say">
+    <svg class="pb-doodle s1" aria-hidden="true"><use href="#pb-star" /></svg>
+    Kids found the problem. Kids chose the fix. <strong>Kids built it.</strong>
+    <svg class="pb-doodle s2" aria-hidden="true"><use href="#pb-star" /></svg>
+  </p>
+
+  <section class="grid-panel pb-band" id="principles" aria-labelledby="principles-h">
+    <div class="wrap pb-sec">
+      <h2 class="lettering-h" id="principles-h"><Lettering text="Our principles" height={64} /></h2>
+      <p class="pb-intro">Seven weeks at Promise Center taught us what makes a project work with kids ages 8 to 13. First, how we designed the project. Then, how we ran each session.</p>
+
+      <h3 class="pb-sub"><span>Designing the project</span></h3>
+      <p class="pb-intro">Our story in seven steps: how kids found a problem in their own center and solved it together.</p>
+      <ol class="pb-trail">
+        {design.map((d, i) => (
+          <li class="pb-stop pb-reveal">
+            <div class="pb-stop-text">
+              <span class="pb-big" aria-hidden="true">{i + 1}</span>
+              <h4>{d.title}</h4>
+              <p>{d.story}</p>
+              {d.link && <p class="pb-link"><a href={tool(d.link[0])}>Try it: {d.link[1]}</a></p>}
+            </div>
+            <div class={`pb-stop-side ${d.img ? 'has-img' : ''}`}>
+              {d.img && <span class="pb-snap felt"><img src={home(d.img)} alt={d.alt} loading="lazy" /></span>}
+              <p class="pb-note"><strong>Our tip</strong>{d.tip}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <h3 class="pb-sub"><span>Running each session</span></h3>
+      <p class="pb-intro">Small routines that kept sessions calm, fair and on track.</p>
+      <div class="pb-sheet">
+        <ol>
+          {sessions.map(([t, p]) => (
+            <li>
+              <h4>{t}</h4>
+              <p>{p}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <p class="pb-say">You do not need a classroom. <strong>A kitchen table works.</strong></p>
+
+  <section class="wrap pb-sec" id="where" aria-labelledby="where-h">
+    <h2 class="lettering-h" id="where-h"><Lettering text="Where to try it" height={64} /></h2>
+    <p class="pb-intro">The same cycle works with a group after school and with one child at home. Each setting has its own strengths.</p>
+    <div class="pb-two">
+      {settings.map((s) => (
+        <article class={`pb-setting ${s.color}`}>
+          <img src={ill(s.art)} alt="" loading="lazy" />
+          <h3><span>{s.name}</span></h3>
+          <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <h3 class="pb-sub"><span>Make it fit your kids</span></h3>
+    <dl class="pb-if">
+      {adjust.map(([i, t]) => (
+        <div>
+          <dt><span>If</span> {i.charAt(0).toLowerCase() + i.slice(1)}</dt>
+          <dd><svg aria-hidden="true"><use href="#pb-arrow" /></svg>{t}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="panel-cream pb-band" id="find" aria-labelledby="find-h">
+    <div class="wrap pb-sec">
+      <img class="pb-deco hide-sm" src={ill('bear.png')} alt="" width="240" height="400" />
+      <h2 class="lettering-h" id="find-h"><Lettering text="Start your own" height={64} /></h2>
+      <p class="pb-intro">A good project is small, real and hands-on. Use these six questions to check an idea before you commit to it.</p>
+      <ul class="pb-check">
+        {checklist.map((c) => <li><svg aria-hidden="true"><use href="#pb-box" /></svg>{c}</li>)}
+      </ul>
+
+      <p class="pb-more"><a class="btn btn-solid" href={`${base}resources/`}>Browse ready-made projects and resources</a></p>
+
+      <h3 class="pb-sub"><span>Plan it with AI</span></h3>
+      <p class="pb-intro">An AI chat tool is a fast planning partner. We used one to draft session plans and slides and to spot risks. Tell it about your kids, ask it to question you first, then check its ideas against the six questions above. You make the final call.</p>
+      <div class="pb-paper">
+        <pre id="pb-prompt" tabindex="0" aria-label="A prompt you can copy">{prompt}</pre>
+        <button type="button" class="btn btn-solid" data-copy="pb-prompt">Copy the prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-end">
+    <p class="pb-say">Ready to start?</p>
+    <a class="btn btn-solid" href={base}>Open the toolkit</a>
+  </section>
+</Base>
+
+<script>
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('.pb-reveal').forEach((el) => io.observe(el));
+
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = document.getElementById(btn.dataset.copy).textContent;
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy the prompt'; }, 1800); } catch {}
+    });
+  });
+</script>

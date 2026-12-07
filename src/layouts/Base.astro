@@ -29,6 +29,8 @@ const pageTitle = title ? `${title} | Human-Centered Tech for Kids` : 'Human-Cen
       <a class="brand" href={base}>Human-Centered Tech for Kids</a>
       <nav aria-label="Main">
         <a href={base} aria-current={current === 'toolkit' ? 'page' : undefined}>Toolkit</a>
+        <a href={`${base}playbook/`} aria-current={current === 'playbook' ? 'page' : undefined}>Playbook</a>
+        <a href={`${base}resources/`} aria-current={current === 'resources' ? 'page' : undefined}>Resources</a>
         <a href={`${base}who/`} aria-current={current === 'who' ? 'page' : undefined}>Who we are</a>
       </nav>
     </header>

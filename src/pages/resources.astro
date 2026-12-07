@@ -1,0 +1,143 @@
+---
+import Base from '../layouts/Base.astro';
+import Lettering from '../components/Lettering.astro';
+import { SECTIONS, RESOURCES, KINDS, COSTS, AGES } from '../data/resources.js';
+import '../styles/resources.css';
+const base = import.meta.env.BASE_URL;
+const ill = (f) => `${base}illustrations/${f}`;
+const shot = (f) => `${base}resources/${f}`;
+const picks = (s) => RESOURCES.filter((x) => x.s === s && x.img);
+const rest = (s) => RESOURCES.filter((x) => x.s === s && !x.img);
+const find = (n) => RESOURCES.find((x) => x.n === n);
+const first = [find('Scratch'), find('Quick, Draw!'), find('LED quiz board')];
+const firstWhy = ['If a kid has never coded', 'If you have ten minutes', 'If you want to build with your hands'];
+const tone = ['white', 'grid', 'cream', 'white', 'grid', 'cream', 'white'];
+const attrs = (x) => ({ 'data-s': x.s, 'data-a': x.a, 'data-cost': x.cost, 'data-cmu': x.cmu ? '1' : '0' });
+const meta = (x) => [COSTS[x.cost], AGES[x.a], KINDS[x.kind]];
+---
+<Base title="Resources" current="resources" description="Free and low-cost ways for kids ages 8 to 13 to explore coding, robotics, AI, circuits and design, from Carnegie Mellon, MIT, Harvard and places in Pittsburgh.">
+  <section class="hero rs-hero">
+    <h1 class="lettering-h"><Lettering text="Resources" height={110} /></h1>
+    <p class="lede">Want kids to try more technology? We collected {RESOURCES.length} games, courses, build projects, kits and places to visit. Most are free.</p>
+  </section>
+
+  <section class="grid-panel rs-first" aria-labelledby="first-h">
+    <div class="wrap">
+      <h2 id="first-h" class="rs-kicker">Not sure where to begin? Try one of these three.</h2>
+      <ul class="rs-first-row">
+        {first.map((x, i) => (
+          <li>
+            <a class="rs-shot felt" href={x.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src={shot(x.img)} alt="" /></a>
+            <p class="rs-why">{firstWhy[i]}</p>
+            <h3><a href={x.url} target="_blank" rel="noopener">{x.n} ↗</a></h3>
+            <p>{x.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="rs" data-rs>
+    <div class="rs-bar">
+      <div class="wrap">
+        <div class="rs-filter" role="group" aria-label="Technology">
+          <button type="button" data-f="s" data-v="any" aria-pressed="true">Everything</button>
+          {SECTIONS.map(([id, label]) => <button type="button" data-f="s" data-v={id} aria-pressed="false">{label}</button>)}
+        </div>
+        <div class="rs-filter small" role="group" aria-label="Age, cost and source">
+          <span>Age</span>
+          <button type="button" data-f="a" data-v="any" aria-pressed="true">Any</button>
+          <button type="button" data-f="a" data-v="y" aria-pressed="false">8 to 10</button>
+          <button type="button" data-f="a" data-v="o" aria-pressed="false">11 to 13</button>
+          <span>Cost</span>
+          <button type="button" data-f="cost" data-v="any" aria-pressed="true">Any</button>
+          <button type="button" data-f="cost" data-v="free" aria-pressed="false">Free only</button>
+          <span>From</span>
+          <button type="button" data-f="cmu" data-v="any" aria-pressed="true">Anyone</button>
+          <button type="button" data-f="cmu" data-v="1" aria-pressed="false">Carnegie Mellon</button>
+          <em aria-live="polite"><b data-count>{RESOURCES.length}</b> showing</em>
+        </div>
+      </div>
+    </div>
+
+    {SECTIONS.map(([id, label, art, blurb], i) => (
+      <section class={`rs-sec ${tone[i]} ${tone[i] === 'grid' ? 'grid-panel' : ''}`} id={id} data-sec={id} aria-labelledby={`${id}-h`}>
+        <div class="wrap rs-cols">
+          <header class="rs-side">
+            <h2 class="lettering-h" id={`${id}-h`}><Lettering text={label} height={62} maxWidth="100%" /></h2>
+            <p>{blurb}</p>
+            <img class="hide-sm" src={ill(art)} alt="" loading="lazy" />
+          </header>
+          <div class="rs-main">
+            <ul class="rs-picks">
+              {picks(id).map((x) => (
+                <li {...attrs(x)}>
+                  <a class="rs-shot felt" href={x.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src={shot(x.img)} alt="" loading="lazy" /></a>
+                  <div class="rs-text">
+                    <h3><a href={x.url} target="_blank" rel="noopener">{x.n} ↗</a></h3>
+                    <p class="rs-by">{x.by}{x.ours && <span class="rs-ours">We used it</span>}</p>
+                    <p>{x.d}</p>
+                    <p class="rs-meta">{meta(x).map((m, k) => <span class={k === 0 ? x.cost : ''}>{m}</span>)}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {rest(id).length > 0 && (
+              <div class="rs-more" data-more>
+                <h3>More to try</h3>
+                <ul>
+                  {rest(id).map((x) => (
+                    <li {...attrs(x)}>
+                      <a href={x.url} target="_blank" rel="noopener">{x.n} ↗</a>
+                      <span class="rs-by">{x.by}{x.ours && <span class="rs-ours">We used it</span>}</span>
+                      <p>{x.d}</p>
+                      <p class="rs-meta">{meta(x).map((m, k) => <span class={k === 0 ? x.cost : ''}>{m}</span>)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    ))}
+    <p class="wrap rs-none" hidden>Nothing matches that mix. Try “Any” age or “Everything”.</p>
+  </div>
+
+  <section class="rs-end">
+    <p class="rs-say">Found something to try?</p>
+    <a class="btn btn-solid" href={`${base}playbook/`}>See how to run it with kids</a>
+    <p class="rs-note">We checked every link in December 2026. Prices and programs change, so look at the site before you plan around one. Screenshots belong to each site.</p>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll('[data-rs]').forEach((box) => {
+    const state = { s: 'any', a: 'any', cost: 'any', cmu: 'any' };
+    const rows = [...box.querySelectorAll('li[data-s]')];
+    const secs = [...box.querySelectorAll('[data-sec]')];
+    const apply = () => {
+      let n = 0;
+      rows.forEach((li) => {
+        const d = li.dataset;
+        const ok = (state.s === 'any' || d.s === state.s)
+          && (state.a === 'any' || d.a === 'all' || d.a === state.a)
+          && (state.cost === 'any' || d.cost === state.cost)
+          && (state.cmu === 'any' || d.cmu === '1');
+        li.hidden = !ok;
+        if (ok) n += 1;
+      });
+      box.querySelectorAll('[data-more]').forEach((m) => { m.hidden = !m.querySelector('li:not([hidden])'); });
+      secs.forEach((s) => { s.hidden = !s.querySelector('li[data-s]:not([hidden])'); });
+      box.querySelector('[data-count]').textContent = String(n);
+      box.querySelector('.rs-none').hidden = n > 0;
+    };
+    box.querySelectorAll('button[data-f]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state[btn.dataset.f] = btn.dataset.v;
+        box.querySelectorAll(`button[data-f="${btn.dataset.f}"]`).forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        apply();
+      });
+    });
+  });
+</script>

@@ -2,14 +2,36 @@
 import Base from '../layouts/Base.astro';
 import Lettering from '../components/Lettering.astro';
 import { ZONES, toolsInZone, sessionLabel } from '../data/toolkit.js';
+import '../styles/piles.css';
 const base = import.meta.env.BASE_URL;
 const ill = (f) => `${base}illustrations/${f}`;
 
-const photos = [
-  ['A light-up name tag: the LED sits at the dancer’s toe', 'Session 1', -2, 'name-tag.jpg'],
-  ['The team evidence card: we heard, we saw, we think, we still need to ask', 'Session 2', 1.5, 'evidence-card.jpg'],
-  ['Sam’s storyboard: kids draw the missing third frame', 'Session 5', -1, 'storyboard.jpg'],
-  ['A kids’ light-up quiz board on multiplication properties, tested with the stylus', 'Sessions 6–7', 2, 'quiz-board.jpg'],
+// Each stack: plain-language title, the zone it belongs to, and its photos (first one on top).
+const stacks = [
+  { title: 'Make something light up', zone: 'listen', zoneLabel: 'Zone 1 · Listen', drop: 0, photos: [
+    ['name-tag.jpg', 'A paper name tag with a drawing of a dancer and a small LED lit at her toe', 'center 70%'],
+    ['name-tag-2.jpg', 'A folded paper card opened up: a loop of conductive tape runs from a coin battery to a tiny red LED'],
+    ['name-tag-3.jpg', 'The same card closed, with a red light glowing through the paper above a handwritten name'],
+  ] },
+  { title: 'Ask people what they need', zone: 'listen', zoneLabel: 'Zone 1 · Listen', drop: 44, photos: [
+    ['interview-1.jpg', 'Two kids interview a staff member at her desk, one holding the question sheet and thinking'],
+    ['interview-2.jpg', 'A staff member answers while one kid holds the question sheet and another points to ask more'],
+    ['interview-3.jpg', 'A kid reads a question from the sheet to a staff member, who listens'],
+    ['interview-4.jpg', 'Two kids stand on either side of a seated staff member and ask him questions'],
+    ['interview-5.jpg', 'Three kids with their question sheet, on the way to the next interview', 'center 20%'],
+  ] },
+  { title: 'Try the idea on paper first', zone: 'prototype', zoneLabel: 'Zone 4 · Prototype', drop: 8, photos: [
+    ['paper-1.jpg', 'Three kids around a table drawing their board on a big sheet of paper, one of them laughing'],
+    ['paper-2.jpg', 'A team at a round table arranging question and answer cards on paper'],
+    ['paper-3.jpg', 'A hand-drawn board with math questions on the left and answers on the right'],
+    ['paper-4.jpg', 'Hands with pencils over a paper board with a card that says find the area'],
+    ['paper-5.jpg', 'A paper board with question and answer cards joined by colored lines, like wires'],
+  ] },
+  { title: 'Build the real board', zone: 'build', zoneLabel: 'Zone 5 · Build', drop: 52, photos: [
+    ['board-2.jpg', 'A stylus touches a matching pair on the orange quiz board and a white LED lights up'],
+    ['board-1.jpg', 'The finished quiz board: questions on the left, answers on the right'],
+    ['board-3.jpg', 'A blue LED lights up on the quiz board when the right pair is touched'],
+  ] },
 ];
 
 const spikes = 26, pts = [];
@@ -31,13 +53,28 @@ const burst = pts.join(' ');
   </section>
 
   <section class="grid-panel" aria-label="Kids’ work" style="padding: 64px 0; position: relative">
-    <div class="wrap photos">
-      {photos.map(([label, caption, rot, file]) => (
-        <figure class="photo felt" style={`transform: rotate(${rot}deg)`}>
-          <img class="ph ph-img" src={`${base}home/${file}`} alt={label} loading="lazy" />
-          <figcaption>{caption}</figcaption>
+    <div class="wrap piles">
+      {stacks.map((st, n) => (
+        <figure class="pile" style={`--drop: ${st.drop}px`}>
+          <div class="pile-deck" data-deck>
+            {st.photos.map(([file, alt, pos], i) => (
+              <span class="snap felt" data-pos={i}>
+                <img src={`${base}home/${file}`} alt={alt} loading={i < 3 ? 'eager' : 'lazy'} style={pos ? `object-position: ${pos}` : undefined} />
+              </span>
+            ))}
+            {st.photos.length > 1 && <button type="button" class="pile-next" aria-label={`Show the next photo: ${st.title}`}></button>}
+          </div>
+          <figcaption>
+            <span class="num-dot">{n + 1}</span>
+            <span class="pile-title">{st.title}</span>
+            <a href={`#${st.zone}`}>{st.zoneLabel}</a>
+          </figcaption>
         </figure>
       ))}
+      <p class="piles-hint hide-sm" aria-hidden="true">
+        <svg viewBox="0 0 60 40" width="46" height="30"><path filter="url(#felt)" d="M56 34 C 40 36, 18 30, 8 8 M8 8 l-4 12 M8 8 l12 4" fill="none" stroke="#337657" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        tap a pile to flip through
+      </p>
     </div>
     <img class="deco hide-sm cat" src={ill('cat.png')} alt="" width="400" height="344" />
   </section>
@@ -143,3 +180,24 @@ const burst = pts.join(' ');
     zones.forEach((z) => io.observe(z));
   </script>
 </Base>
+
+<script>
+  // Photo piles: click sends the top photo to the back of the pile.
+  document.querySelectorAll('[data-deck]').forEach((deck) => {
+    const snaps = [...deck.querySelectorAll('.snap')];
+    const btn = deck.querySelector('.pile-next');
+    if (!btn || snaps.length < 2) return;
+    let busy = false;
+    btn.addEventListener('click', () => {
+      if (busy) return;
+      busy = true;
+      const top = snaps.find((s) => s.dataset.pos === '0');
+      top.classList.add('toss');
+      setTimeout(() => {
+        snaps.forEach((s) => { s.dataset.pos = String((Number(s.dataset.pos) - 1 + snaps.length) % snaps.length); });
+        top.classList.remove('toss');
+        busy = false;
+      }, 260);
+    });
+  });
+</script>

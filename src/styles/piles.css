@@ -1,0 +1,36 @@
+/* Homepage photo piles. Each pile is a few loose snapshots: the ones behind peek out,
+   they fan apart on hover, and a click sends the top one to the back. */
+.piles { position: relative; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px 64px; align-items: start; padding-bottom: 28px; }
+.pile { margin: var(--drop, 0) 0 0; position: relative; }
+.pile-deck { position: relative; aspect-ratio: 5 / 4; }
+.snap { position: absolute; inset: 0; display: block; background: var(--white); padding: 9px 9px 30px; border-radius: 4px; box-shadow: 0 6px 14px rgba(0, 0, 0, .1);
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)); transition: transform .32s cubic-bezier(.3, 1.4, .5, 1), opacity .2s ease; }
+.snap.felt::before { border-width: 2px; }
+.snap img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+.snap[data-pos='0'] { z-index: 3; --r: -2deg; }
+.snap[data-pos='1'] { z-index: 2; --r: 4deg; --x: 12px; --y: 8px; }
+.snap[data-pos='2'] { z-index: 1; --r: -5deg; --x: -12px; --y: 12px; }
+.snap:not([data-pos='0']):not([data-pos='1']):not([data-pos='2']) { z-index: 0; --r: 2deg; --y: 10px; opacity: 0; }
+.pile:nth-child(odd) .snap[data-pos='0'] { --r: 2.5deg; }
+.pile:nth-child(odd) .snap[data-pos='1'] { --r: -4deg; --x: -12px; }
+.pile:nth-child(odd) .snap[data-pos='2'] { --r: 5deg; --x: 12px; }
+.pile-deck:hover .snap[data-pos='1'], .pile-deck:focus-within .snap[data-pos='1'] { --x: 30px; --y: -6px; --r: 8deg; }
+.pile-deck:hover .snap[data-pos='2'], .pile-deck:focus-within .snap[data-pos='2'] { --x: -30px; --y: -2px; --r: -8deg; }
+.pile:nth-child(odd) .pile-deck:hover .snap[data-pos='1'], .pile:nth-child(odd) .pile-deck:focus-within .snap[data-pos='1'] { --x: -30px; --r: -8deg; }
+.pile:nth-child(odd) .pile-deck:hover .snap[data-pos='2'], .pile:nth-child(odd) .pile-deck:focus-within .snap[data-pos='2'] { --x: 30px; --r: 8deg; }
+.snap.toss { --x: 115% !important; --y: -18px !important; --r: 16deg !important; }
+.pile-next { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 4px; }
+.pile figcaption { margin-top: 26px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; }
+.pile-title { font-size: 19px; font-weight: 500; line-height: 1.25; }
+.pile figcaption a { grid-column: 2; font-size: 14px; }
+.piles-hint { position: absolute; left: 27%; bottom: -18px; margin: 0; display: flex; align-items: flex-end; gap: 8px; font-size: 14px; color: var(--green); transform: rotate(-3deg); }
+
+@media (max-width: 1000px) {
+  .piles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .piles-hint { display: none; }
+  .pile { margin-top: 0; }
+}
+@media (max-width: 640px) {
+  .piles { grid-template-columns: minmax(0, 1fr); padding: 0 12px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .snap { transition: none; } }
